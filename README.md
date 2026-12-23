@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md) · [English paper](paper/AT14.pdf) · [中文论文](paper/AT14-zh.pdf) · [Reproduce the checks](docs/REPRODUCE.md) · [Paper ↔ Lean](docs/FORMALIZATION.md) · [Human–AI collaboration](docs/CONTRIBUTIONS.md)
 
-**AT14 · Discussion draft 0.3 · 23 December 2026.** This repository contains the paper in two languages, its LaTeX sources and a Lean 4 formalization. Independent verification of this draft is pending.
+**AT14 · Discussion draft 0.3 · 23 December 2026.** This repository contains the paper in two languages, its LaTeX sources and a Lean 4 formalization. Independent verification of this draft is pending. ChatGPT and Codex carried out the main mathematical derivations. See the [contribution statement](docs/CONTRIBUTIONS.md).
 
 ## What survives an even perturbation?
 
@@ -50,3 +50,7 @@ A full run rebuilds 82 project modules and audits 489 named results. The formali
 The [English manuscript](paper/AT14.tex) is the reference text. The [Chinese manuscript](paper/AT14-zh.tex) uses the same theorem numbering. Both use the two vector figures in [`paper/`](paper/). See the [contribution statement and version history](docs/CONTRIBUTIONS.md) for the role of ChatGPT and Codex in the mathematical derivations, writing and Lean development.
 
 For a mathematical correction, please identify the draft, proposition and disputed implication. For a build problem, include the operating system, Lean version, failing module and first error, with personal paths removed.
+
+## Licensing
+
+The paper, figures and documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean, PowerShell and Python code use the [MIT license](LICENSES/MIT.txt). Each grant covers only rights the licensor can grant. The byline is blank. Use the title and version for attribution. See the [scope and attribution guide](LICENSE.md) for third-party material and examples.

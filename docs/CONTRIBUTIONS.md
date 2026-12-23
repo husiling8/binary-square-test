@@ -19,7 +19,7 @@ The local Lean checks cover the binary equality and coordinate statements. Ident
 | 0.1 | Reference version for the third-party review materials and the Lean correspondence work. |
 | 0.2 | Expanded the proof outline, interpolation and copying arguments, Proposition 5.1, the order of stacking and the slope estimate. Added the second diagram. |
 | 0.3 | Clarified the comparison with Nilsson, products on a common placement using empty fibres and the intertwining identity in Proposition 6.3. |
-| 0.3 discussion copy | Aligned the square notation and contributions in both languages. Added the reference to Eto v3. The mathematical sections retain the statements and proofs of the respective 0.3 texts. |
+| 0.3 discussion copy | Aligned the square notation and contributions in both languages. Added the reference to Eto v3, the first-page AI disclosure and the [license notices](../LICENSE.md). The mathematical sections retain the statements and proofs of the respective 0.3 texts. |
 
 The 102 files in [`lean/`](../lean/) match the Lean inputs supplied with the 0.1 review materials byte for byte. This establishes source continuity. The expanded prose still requires its own review.
 
@@ -38,6 +38,6 @@ OpenAI 的 ChatGPT 和 Codex 完成了主要数学推导，包括构造长条泛
 | 0.1 | 第三方复核材料和 Lean 命题对照所用版本。 |
 | 0.2 | 展开证明概览、插值与复制、命题 5.1、叠放次序和斜率估计，新增第二幅图。 |
 | 0.3 | 说明与 Nilsson 的区别、通过空纤维在共同放置下使用乘法公理的理由，以及命题 6.3 的交织恒等式。 |
-| 0.3 讨论稿 | 统一两种语言的方形记号和研究分工说明，补引 Eto 第三版。数学正文保留相应 0.3 稿的陈述和证明。 |
+| 0.3 讨论稿 | 统一两种语言的方形记号和研究分工说明，补引 Eto 第三版，增加首页 AI 说明和[许可声明](../LICENSE.md)。数学正文保留相应 0.3 稿的陈述和证明。 |
 
 [`lean/`](../lean/) 下的 102 个文件与 0.1 复核材料中的 Lean 输入逐字节一致。它们说明核验所用的源码沿用至今。展开后的纸面论证仍需要另行核对。

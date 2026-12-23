@@ -2,7 +2,7 @@
 
 [English](README.md) · [中文论文](paper/AT14-zh.pdf) · [英文论文](paper/AT14.pdf) · [复现说明](docs/REPRODUCE.md) · [论文与 Lean 对照](docs/FORMALIZATION.md) · [人机协作声明](docs/CONTRIBUTIONS.md)
 
-**AT14 · 讨论稿 0.3 · 2026 年 12 月 23 日**　仓库包括中英文论文、LaTeX 源文件与 Lean 4 形式化证明。本版尚未完成第三方独立验收。
+**AT14 · 讨论稿 0.3 · 2026 年 12 月 23 日**　仓库包括中英文论文、LaTeX 源文件与 Lean 4 形式化证明。本版尚未完成第三方独立验收。主要数学推导由 ChatGPT 和 Codex 完成，详见[人机协作声明](docs/CONTRIBUTIONS.md)。
 
 ## 只保留奇偶性，取值还会相同吗？
 
@@ -50,3 +50,7 @@ $$
 以[英文稿](paper/AT14.tex)为准，[中文稿](paper/AT14-zh.tex)的定理编号与其一致。两者共用 [`paper/`](paper/) 中的两幅矢量图。研究者与 ChatGPT、Codex 在证明推导、写作和形式化工作中的分工见[人机协作与版本说明](docs/CONTRIBUTIONS.md)。
 
 讨论数学问题时，请注明版本、命题编号和具体的推理步骤。反馈复现问题时，请附操作系统、Lean 版本、出错模块及首条错误信息，并删去个人路径。
+
+## 使用许可
+
+论文、图示和说明文档采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。Lean、PowerShell 和 Python 代码采用 [MIT](LICENSES/MIT.txt)。两项许可仅覆盖本项目有权许可的部分。署名栏留空，引用时可按题名和版本标识来源。第三方材料、授权范围和引用示例见[许可说明](LICENSE.md)。
