@@ -1,0 +1,433 @@
+\documentclass[11pt,reqno,oneside,a4paper]{amsart}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK,amssymb,graphicx}
+\setmainfont{Times New Roman}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{SimSun}
+\usepackage[a4paper,textwidth=155mm,textheight=241mm,centering,headsep=7mm]{geometry}
+\usepackage[unicode,hidelinks,pdfauthor={},pdftitle={算术张量几何中的长条泛函与二元方形检验}]{hyperref}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\keywordsname}{关键词}
+\renewcommand{\datename}{日期}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sq}{y_{\mathrm{sq}}}
+\newcommand{\nilfile}[2]{\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/8088f176cf51e87737ba83486e5e673a29f5b7a1/research/v88/#1.md}{#2}}
+\title{算术张量几何中的长条泛函与二元方形检验}
+\date{}
+\keywords{算术张量几何，张量限制，谱点，部分转置}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\linespread{1.16}
+\raggedbottom
+\makeatletter
+\def\@settitle{\begin{center}{\Large\bfseries\@title\par}\vspace{4pt}{\small 人机协作研究　·　讨论稿 0.3　·　2026 年 12 月 23 日\par}\end{center}}
+\makeatother
+\begin{document}
+\begin{abstract}
+沿正方形的两条对角线各放置一个恒等张量，取二者的张量积。若将各个分量分别加上任意偶数，泛函值会改变吗？本文证明，当四个指标均取值于同一二元集时，即使对全部 $16$ 个分量独立作这样的改动，取值仍保持不变。具体地，若对角线长为 $2$，则平面上任一平移不变的有理 preflat 的取值均为 $4\log 2$。这就回答了 Eto 方形检验问题的二元情形。
+
+令同一可逆算子沿水平方向逐列作用，由此定义长条泛函。它对限制算子与商算子满足超可加性，对有序叠放满足次乘性。当横向空间为二维时，用交替形式对相邻因子作缩并，可由这两个不等式导出离散凹性。若指定行的取值低于上界，离散斜率必在该处下降。将行序列向两端延长，再与两侧的平均斜率比较，即可排除这种情形。
+\end{abstract}
+\maketitle
+\markboth{算术张量几何中的长条泛函与二元方形检验}{算术张量几何中的长条泛函与二元方形检验}
+
+\section{方形检验}
+在张量分量 $U_{ii'jj'}$ 中，$i,i',j,j'$ 分别占据四个指标位（leg）。按左、右、下、上的次序，四个指标位在平面上的放置为
+\[
+ \sq=\big((-1,0),(1,0),(0,-1),(0,1)\big).
+\]
+设 $Q$ 为有限非空集，称为字母表。令 $(X_Q)_{ii'jj'}=\delta_{ii'}\delta_{jj'}$。两个 Kronecker 符号分别表示两条对角线上的恒等张量，称为恒等线。$X_Q$ 是这两个张量的张量积。由归一化条件，$F(X_Q;\sq)=4\log|Q|$。全文均取自然对数。
+
+Eto 在文献 \cite[问题 7.13]{Eto} 中提出，若将 $X_Q$ 的各个分量分别加上任意偶数，泛函值是否保持不变？从中心向四个顶点各引一条恒等线即可得到上界。难点在于对每个泛函分别证明下界，且不假设泛函具有模性。
+
+\begin{theorem}\label{thm:main}
+设 $|Q|=2$，且 $U\in\Z^{Q^4}$ 逐项满足 $U\equiv X_Q\pmod 2$。则对平面上任一平移不变的有理 preflat $F$，有
+\[
+                         F(U;\sq)=4\log 2 .
+\]
+特别地，结论对文献 \cite[问题 7.13]{Eto} 所列四类泛函均成立。
+\end{theorem}
+
+事实上，文献 \cite[定理 A.11(c)]{Eto} 表明每个 flat 都具有平移不变性。由文献 \cite[命题 3.10 和注 A.15]{Eto}，另外三类泛函 $\mathcal G_{\mathrm{Alp}}$、$\mathcal G_{\R^2}$ 和 $\mathcal G_{\mathrm{EUC}}$ 在非零有理张量上的限制均与相应的 flat 一致。
+
+例如，记 $e_{ii'jj'}$ 为相应的坐标基张量，考虑
+\[
+                    W'_2=X_{\{0,1\}}+2e_{0101}+2e_{1010}.
+\]
+新增的两个分量均在 $X_{\{0,1\}}$ 的支撑之外。分别在第二、第四个指标位上交换 $0$ 与 $1$，即得到 Eto 的 $W_2$，它是按正方形的两组对边配对所得的两个张量之和。对一般的 flat，Eto 给出的取值区间为 $[2\sqrt{2},4]$ 比特 \cite[注 7.14]{Eto}。由定理~\ref{thm:main} 及可逆换基下的不变性，$W'_2$ 与 $W_2$ 的取值均为区间上端点，换用自然对数即为 $4\log 2$。注~\ref{rem:order} 将用此例说明矩阵乘法次序的重要性。
+
+\newpage
+\subsection*{证明思路与斜率估计}
+以左、下为输入，右、上为输出，将 $U$ 写成矩阵 $R$。它模 $2$ 约化后为单位矩阵，因而在 $\Q$ 上可逆。各列共用一个横向因子，并各有一个竖向因子。令 $R$ 从左至右依次作用于每列的这两个因子。固定高度，先求长条单位长度上泛函值的极限，扣除竖向恒等线的贡献后取指数，再令高度趋于无穷，便得到第~\ref{sec:strip} 节的长条泛函 $w$。由单列估计~\eqref{eq:single} 和上述上界，
+\[
+ w(R)\le \exp\big(F(U;\sq)/2-\log 2\big)\le 2 .
+\]
+因此只需证明 $w(R)=2$。
+
+设算子 $R$ 作用于 $K\otimes V$，且保持 $K'\otimes V$ 不变，其中 $K'$ 是横向空间 $K$ 的非零真子空间。记相应的限制算子和商算子为 $R'$ 和 $R''$。用 $P\star R$ 表示先施加 $R$ 再施加 $P$ 的有序叠放。第~\ref{sec:comp} 节证明
+\begin{equation}\label{eq:pair}
+ w(R)\ge w(R')+w(R''),\qquad w(P\star R)\le w(P)w(R).
+\end{equation}
+证明第一个不等式的关键在于使各列按同一分支序列重排因子。为此，将长条两端共有的标签复制到各列。固定高度和标签数后，复制引起的泛函值增量至多按对数增长，故其上界除以长条长度后趋于零。
+
+通过取逆、部分转置和共轭，将 $R_0=R$ 嵌入序列 $R_{-m},\ldots,R_n$。由模 $2$ 同余条件，$m,n\ge1$ 可任取。依次叠放前 $j$ 行，把所得算子限制在横向因子对称的子空间上，记所得算子的长条泛函值为 $x_j$，约定 $x_0=1$。加入下一行，用交替形式对最后两个横向因子作缩并。在核上得到 $j+1$ 行的对称限制，在商空间上最后两行消去，得到 $j-1$ 行的对称限制。故由式~\eqref{eq:pair} 可得
+\[
+ x_{j+1}+x_{j-1}\le w(R_{-m+j})x_j\le 2x_j
+ \qquad(1\le j\le m+n).
+\]
+故斜率 $\Delta_j=x_j-x_{j-1}$ 单调不增。取 $j=m$，此时新加入的行恰为 $R$。保留因子 $w(R)$，得到
+\[
+             (2-w(R))x_m\le\Delta_m-\Delta_{m+1}.
+\]
+若 $w(R)<2$，则斜率在此处的下降量至少为 $(2-w(R))x_m$。另一方面，由序列的非负性，分别将两侧的斜率与各自的平均斜率比较，可得（见命题~\ref{prop:finite} 的证明）
+\[
+  0\le 2-w(R)\le\frac{\Delta_m-\Delta_{m+1}}{x_m}
+              \le\frac1m+\frac1{n+1}.
+\]
+这里 $x_m>0$ 由非负性、凹性和 $x_0=1$ 保证。扩大区间时，辅助序列随之改变，而 $w(R)$ 保持不变。令 $m,n$ 同时趋于无穷，即得 $w(R)=2$。
+
+\subsection*{相关工作}
+
+式~\eqref{eq:pair} 中第一个不等式的证明受到 OpenAI 的共享标签构造 \cite[命题 5.2]{EUC} 和 Eto 的复制论证 \cite[第 7.3 节]{Eto} 的启发。共享标签的模逼近定理 \cite{ATG} 以模意义下的存在性为前提，估计通常取值的上确界。本文则逐一确定每个 flat 的取值。
+
+本文与 Nilsson 的论证都用到词型、标签、取逆和部分转置。Nilsson 通过相邻因子的短正合列得到离散凹性和有限深度估计 \cite[binarydual，第 3--5 节]{Nilsson}，又仅用有理 preflat 的公理得到二元方形的斜向估计 \cite[oblique，第 1 节]{Nilsson}，给出下界 $(1+\sqrt5)\log 2$。本文利用水平与竖直两个方向的平移不变性。固定高度先取长度极限，可在第一个不等式中优化两类分支的比例。第二个不等式保留了新增行的泛函值，且该行到区间两端的距离都可任意大。
+
+\newpage
+\section{张量的放置与插值}\label{sec:axioms}
+以下向量空间均为有限维有理向量空间。用数组表示张量时，默认已选定基。设 $I$ 为有限指标位集，称映射 $y:I\to\R^2$ 为放置。不同指标位可对应于同一点。按文献 \cite[定义 3.1--3.2]{Eto} 的约定，有理 preflat 为每个有理张量及其放置指定一个实数，满足下列公理。
+\begin{itemize}
+\item 零张量的取值为零。分别对各张量因子施加线性映射，若所得张量非零，则泛函值不增。
+\item 设两个非零张量的指标位集及放置相同。将对应的因子逐一作张量积，所得张量的取值等于原来两个取值之和。
+\item 给定有限集间的映射 $u:I\to J$ 及放置 $y:J\to\R^2$。将同一纤维内的因子合并为一个张量因子，空纤维对应一维因子 $\Q$。合并后的张量在 $y$ 下的取值等于原张量在 $y\circ u$ 下的取值。
+\item 连接 $p$ 与 $q$ 的二元恒等线取值为 $|p-q|\log 2$，其中 $|\cdot|$ 表示欧氏长度。
+\end{itemize}
+本文另假设将所有位置同时平移时泛函值不变，无须假设旋转不变性或伸缩不变性。放置明确时省略相应记号。
+
+若两个张量的位置集合不同，先分别合并同一点的因子，再在各自缺少的位置补入一维因子。于是可在两个集合的并上应用可加性。对同一点的因子作缩并是局部线性映射。任一非零纯张量与其张量平方可由局部线性映射相互得到，故取值为零。对任一非零张量，选取一个非零分量即知其取值非负。记 $E_m(p,q)=\sum_{i=1}^m e_i\otimes e_i$ 为连接 $p,q$ 的恒等线。取其 $r$ 次张量幂，以相邻的两个 $2$ 的幂从上下两侧估计 $m^r$，通过坐标投影比较相应的恒等线，除以 $r$ 并令 $r\to\infty$，得
+\begin{equation}\label{eq:wire}
+                         F(E_m(p,q))=|p-q|\log m.
+\end{equation}
+添加此恒等线并在 $p$ 处作缩并，即可将一个 $m$ 维因子从 $p$ 移至 $q$，泛函值至多增加 $|p-q|\log m$。将 $U$ 的四个因子全放在原点时，合并后为单个向量，取值为零。再将各因子分别移至四个顶点，即得定理~\ref{thm:main} 的上界。
+
+下面的插值引理用于提取局部变换所得的最低次非零系数。第~\ref{sec:copy} 节用它选取标签，命题~\ref{prop:sub} 的证明用它提取对角块。
+
+\begin{lemma}\label{lem:lead}
+对张量 $T$ 的各因子分别施加元素属于 $\Q[t,t^{-1}]$ 的矩阵。若所得 Laurent 多项式的最低次非零系数为 $B$，则 $F(B)\le F(T)$。
+\end{lemma}
+\begin{proof}
+在各处乘以适当的单项式以消去负幂，记所得多项式为 $P(t)=t^a B+\cdots$，次数至多为 $D$。在 $P(t)^{\otimes r}$ 中，$t^{ra}$ 的系数为 $B^{\otimes r}$。由插值公式，该系数是 $P(t)^{\otimes r}$ 在 $rD+1$ 个互异非零有理点处取值的有理线性组合。
+
+选定一个起点，从该点向其余每个位置引一条恒等线，标签取遍 $rD+1$ 个插值点的编号。在起点仅保留各线编号相同的项，并保留该编号。各处按编号施加相应局部矩阵的 $r$ 次张量幂。在一处乘以对应的插值系数，再将各处的标签基向量均映为 $1$。这些局部线性映射将添加恒等线后的张量变为非零张量 $B^{\otimes r}$。设所加恒等线的总长度为 $C$，则
+\[
+                 rF(B)\le rF(T)+C\log(rD+1).
+\]
+由于 $D$ 与 $C$ 均与 $r$ 无关，两边除以 $r$ 并令 $r\to\infty$ 即得结论。
+\end{proof}
+
+\section{复制端点标签}\label{sec:copy}
+设 $T=\sum_i e_i^A\otimes e_i^B\otimes T_i$，即端点 $A,B$ 共有一个 $m$ 元标签 $i$。其余数据（包括端点处的附加数据）可依赖于 $i$。记在 $z$ 处添入同一标签后的张量为 $T'$。从 $z$ 向两端各引一条恒等线，用两条线的标签编码两个编号。一个编号给出 $z$ 处的副本，另一个在两端组成独立的恒等线。扣除后者的贡献便得到如下估计。
+
+\begin{lemma}\label{lem:copy}
+若上述 $T$ 非零，则
+\[
+ F(T')\le F(T)+\big(|A-z|+|B-z|-|A-B|\big)\log m.
+\]
+\end{lemma}
+\begin{proof}
+在 $T^{\otimes\ell}$ 中，将每个端点的标签合为一个编号 $0\le i<M=m^\ell$。从 $z$ 向 $A,B$ 各引一条恒等线，标签分别为整数 $x\in[0,2M-2]$ 和 $y\in[1-M,M-1]$。在 $z$ 处只保留可用整数 $s,u$ 表示成下列形式的标签对
+\[
+               x=s+u,\qquad y=s-u,\qquad 0\le s,u<M .
+\]
+在 $z$ 处输出 $s$。两端保留原有数据，并分别输出附加标签 $x-i$ 与 $i-y$，舍去超出 $[0,M-1]$ 的项。在 $z,A,B$ 三处分别乘以 $t$ 的幂，指数依次为
+\[
+  2xy\quad(z),\qquad x^2+2i^2-4ix\quad(A),\qquad
+  y^2+2i^2-4iy\quad(B).
+\]
+总指数为 $(x+y-2i)^2=4(s-i)^2$，故常数项恰对应于 $s=i$。此时两个附加标签都等于 $u$，且对每个 $i$，每个 $u$ 恰出现一次。由于原有数据与 $u$ 无关，重新编号后常数项为 $(T')^{\otimes\ell}\otimes E_M(A,B)$。由引理~\ref{lem:lead} 得
+\[
+ \ell F(T')+|A-B|\log M
+ \le\ell F(T)+\big(|A-z|+|B-z|\big)\log(2M-1).
+\]
+两边同除以 $\ell$，再令 $\ell$ 趋于无穷即得结论。
+\end{proof}
+
+\section{长条泛函}\label{sec:strip}
+固定竖向空间 $V=\Q^2$，设横向空间 $K$ 的维数为 $d\ge1$。给定 $R\in\GL(K\otimes V)$、整数 $g\ge1$ 和实数 $h>0$，令
+\[
+ A=(0,0),\quad B=(2g,0),\qquad z_j^\pm=(2j-1,\pm h)
+          \quad(1\le j\le g).
+\]
+图~\ref{fig:strip} 给出长条张量 $S_{g,h}(R)$ 的放置。其分量为下列算子的矩阵元
+\[
+        R_{K,V_g}\cdots R_{K,V_1}\quad\text{作用于}\quad
+        K\otimes V_1\otimes\cdots\otimes V_g .
+\]
+其中 $V_j$ 是 $V$ 的第 $j$ 个副本。横向输入和输出分别位于 $A,B$，第 $j$ 列的竖向输入和输出分别位于 $z_j^-,z_j^+$。上述乘积可逆。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.91\linewidth]{strip.pdf}
+\caption{五列长条。将端点标签复制到 $z_3^+$ 时，引理~\ref{lem:copy} 中的距离差等于虚线路径的长度减去 $|A-B|$。}
+\label{fig:strip}
+\end{figure}
+
+令 $b_{g,h}$ 为 $|A-z|+|B-z|-2g$ 对全部 $2g$ 个竖向端点 $z$ 的和。由于 $x>0$ 时 $\sqrt{x^2+h^2}-x\le h^2/(2x)$，有
+\begin{equation}\label{eq:detour}
+ 0\le b_{g,h}\le 2h^2\sum_{j=1}^g(2j-1)^{-1}=O_h(\log(g+1)).
+\end{equation}
+逐次应用引理~\ref{lem:copy}，每次均保留已有的标签副本。因此，将 $A,B$ 共有的 $m$ 元标签复制到全部竖向端点，泛函值至多增加 $b_{g,h}\log m$。
+
+\begin{definition}\label{def:w}
+令 $f_g(h)=F(S_{g,h}(R))$，定义
+\[
+ w_h(R)=\exp\left(\lim_{g\to\infty}\frac{f_g(h)}{2g}-h\log2\right),
+ \qquad w(R)=\lim_{h\to\infty} w_h(R).
+\]
+\end{definition}
+
+以恒等算子 $I=I_{K\otimes V}$ 为例。长条由一条长度为 $2g$ 的横向恒等线和 $g$ 条长度为 $2h$ 的竖向恒等线组成。由式~\eqref{eq:wire} 和可加性，
+\[
+ F(S_{g,h}(I))=2g\log d+2gh\log 2,\qquad w_h(I)=w(I)=d.
+\]
+除以 $2g$ 后，竖向恒等线的贡献为 $h\log 2$。扣除这一项再取指数，所得值恰为横向空间的维数。
+
+\begin{lemma}\label{lem:w}
+上述两个极限均存在，且 $0<w_h(R)\le d$，$0\le w(R)\le d$。当 $d=1$ 时，$w(R)=1$。对任意 $d\ge1$，均有
+\begin{equation}\label{eq:single}
+ w(R)\le w_1(R)\le \exp\big(F(R;\sq)/2-\log2\big),
+\end{equation}
+其中四个指标位依次对应横向输入、横向输出、竖向输入和竖向输出。
+\end{lemma}
+\begin{proof}
+向右平移第二个长条，在重合的横向端点作缩并，得 $f_{g+l}(h)\le f_g(h)+f_l(h)$。由次可加性，$f_g(h)/(2g)$ 的极限等于其下确界，且非负。从单列中心向四个端点各引一条恒等线，得 $f_1(h)\le 2\log d+2h\log 2$。半高为 $1$ 的单列是方形的平移。将全部竖向端点各向外移动距离 $u>0$，泛函值至多增加 $2gu\log 2$，故 $w_{h+u}(R)\le w_h(R)$。由此得所述极限及估计。若 $d=1$，逐列换基即得竖向恒等线，故 $f_g(h)=2gh\log 2$。
+\end{proof}
+
+\section{长条泛函的两个比较不等式}\label{sec:comp}
+在横向空间上换基，即对 $R$ 作相应的共轭变换，$w_h$ 和 $w$ 均不变。事实上，乘积中间的换基矩阵与其逆矩阵相消，仅在两个端点留下可逆映射。因此可以选取与给定子空间相适配的基。
+
+\begin{proposition}[子空间与商空间]\label{prop:sub}
+设 $K'\subset K$ 为非零真子空间，且 $R$ 保持 $K'\otimes V$ 不变。记 $R$ 在 $K'\otimes V$ 和 $(K/K')\otimes V$ 上诱导的算子分别为 $R_1,R_2$。则
+\begin{equation}\label{eq:sub}
+              w(R)\ge w(R_1)+w(R_2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{提取两个对角块。}在 $K$ 中选取 $K'$ 的补空间，并将其与 $K/K'$ 等同。此时 $R$ 为分块上三角矩阵，两个对角块 $R_1,R_2$ 均可逆。固定各列的竖向输入、输出指标后，横向矩阵是分块上三角矩阵的乘积，其对角块为 $T_i=S_{g,h}(R_i)$ 的相应矩阵。令 $G(t)=\operatorname{diag}(tI_{K'},I_{K/K'})$。在横向输出因子上施加 $G(t)$，在输入因子上施加 $G(t)^{-T}$，即对该乘积作共轭。常数项为分块对角张量 $T$，由引理~\ref{lem:lead} 得 $F(T)\le f_g(h)$。
+
+两个分支共用竖向空间，仅在横向两端带有分支标签。设其横向维数为 $d_1,d_2$。在两端将第 $i$ 块的第 $a$ 个基向量映为 $\Q^2\otimes\Q^{\max(d_1,d_2)}$ 中的 $e_i\otimes e_a$。将未用的基向量映为零即可构造线性左逆，故引入标签不改变泛函值。
+
+\emph{固定词型。}在 $T^{\otimes N}$ 中，每个因子的两端具有相同的分支标签。将这 $N$ 个标签依次排列成一个词，称两类标签的出现次数 $(k,N-k)$ 为其词型。在两端同时投影，只保留给定词型的词。不同词的横向支撑互不相交，且对应的张量均非零。给每个词在两端赋予相同的编号，共有 $M=\binom Nk$ 个编号。例如，$112,121,211$ 的词型都是 $(2,1)$，但编号各异。
+
+\emph{复制编号并重排因子。}将词的编号复制到全部竖向端点，泛函值至多增加 $b_{g,h}\log M$。仅由词型不能确定所需的置换。例如，对词 $121$，各处均按 $1,3,2$ 的次序重排三个因子。
+
+对每个词，将第一类因子移到第二类因子之前，各类内部的次序保持不变。在每一处按词的编号施加相应的置换。这些局部线性映射在各列使用同一个置换。在横向端点去掉各块中补入的坐标，保留词的编号。在竖向端点将每个编号对应的基向量映为 $1$。
+
+重排后，除横向两端保留的编号外，所得张量仅依赖于词型。对所有这类词求和，两个端点的编号便给出一条独立的恒等线，故输出为
+\[
+           E_M(A,B)\otimes T_1^{\otimes k}\otimes T_2^{\otimes(N-k)} .
+\]
+由可加性及上述增量估计得
+\begin{equation}\label{eq:type}
+ N f_g(h)\ge kF(T_1)+(N-k)F(T_2)+(2g-b_{g,h})\log\binom Nk.
+\end{equation}
+
+\emph{优化分支比例。}在式~\eqref{eq:type} 中，恒等线的贡献为 $2g\log M$，复制编号使泛函值至多增加 $b_{g,h}\log M$。固定 $g,h$，两边同除以 $N$，令 $N\to\infty$ 且 $k/N\to t\in(0,1)$。此时 $(\log M)/N$ 趋于 $\mathcal H(t)=-t\log t-(1-t)\log(1-t)$。再将所得不等式除以 $2g$，固定 $h$ 令 $g\to\infty$。由式~\eqref{eq:detour}，$b_{g,h}/(2g)\to0$。两边减去 $h\log 2$，得
+\[
+ \log w_h(R)\ge t\log w_h(R_1)+(1-t)\log w_h(R_2)+\mathcal H(t).
+\]
+固定 $h$ 时，$w_h(R_1)$ 和 $w_h(R_2)$ 均为正。右端在 $t=w_h(R_1)/(w_h(R_1)+w_h(R_2))$ 时取最大值。两边取指数，得 $w_h(R)\ge w_h(R_1)+w_h(R_2)$。最后令 $h\to\infty$。按此顺序取极限即可避免对可能为零的极限值取对数。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.93\linewidth]{stack.pdf}
+\caption{有序叠放（图中 $h>k$）。$R$ 先作用，两长条沿 $y=h-k$ 拼接。横向端点均移至 $y=0$，其中 $R$ 的两端各移动 $k$，$P$ 的两端各移动 $h$。}
+\label{fig:stack}
+\end{figure}
+
+\begin{proposition}[有序叠放]\label{prop:stack}
+设 $P\in\GL(L\otimes V)$，令 $P\star R=P_{L,V}R_{K,V}$ 作用于 $K\otimes L\otimes V$。则
+\begin{equation}\label{eq:stack}
+                         w(P\star R)\le w(P)w(R).
+\end{equation}
+\end{proposition}
+\begin{proof}
+如图~\ref{fig:stack}，取半高分别为 $h,k$ 的两个长条，平移后中心线分别为 $y=-k$ 和 $y=h$，泛函值均不变。沿 $y=h-k$ 将 $R$ 的竖向输出与 $P$ 的竖向输入逐列配对。记 $R_j=R_{K,V_j}$、$P_j=P_{L,V_j}$，则
+\[
+ (P_g\cdots P_1)(R_g\cdots R_1)=(P_gR_g)\cdots(P_1R_1).
+\]
+这里只交换了 $i\ne j$ 时的 $P_i$ 与 $R_j$，此时二者作用于互不相交的因子集。将四个横向端点移至 $y=0$，在左、右两端分别合并相应的两个因子，得
+\begin{align*}
+ F(S_{g,h+k}(P\star R))
+ &\le F(S_{g,h}(R))+F(S_{g,k}(P))\\
+ &\qquad +2k\log\dim K+2h\log\dim L .
+\end{align*}
+固定 $h,k$，两边除以 $2g$ 并令 $g\to\infty$，最后两项的贡献趋于零。扣除竖向贡献后取指数，得 $w_{h+k}(P\star R)\le w_k(P)w_h(R)$。令 $h=k\to\infty$ 即得结论。
+\end{proof}
+
+\section{二元情形下的相邻消去与离散凹性}\label{sec:binary}
+令 $H=\Q^2$，将 $Q$ 与 $\{0,1\}$ 等同。在不改变放置的条件下，将 $U$ 的分量排列成矩阵 $R$，即
+\[
+                   R_{i'j',ij}=U_{ii'jj'} .
+\]
+记 $t_H$ 为关于横向因子 $H$ 的部分转置，即仅交换横向输入、输出指标。定义
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \tau(X)=(J\otimes I)X^{t_H}(J^{-1}\otimes I),
+ \qquad D(X)=\tau(X^{-1}).
+\]
+顶点模型理论中也出现了取逆与部分转置的迭代 \cite[定理 1.1]{Banica}。相邻因子的对偶配对见文献 \cite[第 4 节]{Chirvasitu}。下面直接证明有序乘积所需的恒等式。
+
+\begin{lemma}\label{lem:orbit}
+在定理~\ref{thm:main} 的假设下，对每个 $i\in\Z$，$R_i=D^i(R)$ 均有定义且属于 $\GL(H\otimes V)$。令 $P=D(R_i)$。以横向输出、输入指标分别标记块行和块列，记 $R_i$ 和 $P$ 的相应矩阵块为 $(R_i)_{ca}$ 和 $P_{db}$。则
+\begin{equation}\label{eq:cancel}
+               \sum_{c,d}J_{cd}P_{db}(R_i)_{ca}=J_{ab}I_V .
+\end{equation}
+\end{lemma}
+\begin{proof}
+将矩阵写成 $2\times 2$ 的分块形式，有
+\[
+ \tau\begin{pmatrix}A&B\\ C&E\end{pmatrix}
+       =\begin{pmatrix}E&-B\\-C&A\end{pmatrix}.
+\]
+记 $\Z_{(2)}$ 为分母为奇数的有理数所成的局部环。由上式，$\tau$ 是对合，且保持集合 $I+2M_4(\Z_{(2)})$ 不变。该集合中的矩阵模 $2$ 约化后均为单位矩阵，故行列式为单位，逆矩阵仍在此集合中。因此 $D$ 及 $D^{-1}(Y)=(\tau(Y))^{-1}$ 均在此集合上有定义。同余条件仅用于保证 $R$ 属于此集合。
+
+消去恒等式本身只要求 $R_i$ 可逆且 $P=D(R_i)$。令 $B=R_i^{-1}$。由于 $J$ 的矩阵元为标量，$P_{db}=\sum_{p,q}J_{dp}B_{qp}(J^{-1})_{qb}$。式~\eqref{eq:cancel} 的左端等于
+\[
+ -\sum_q (J^{-1})_{qb}\sum_c B_{qc}(R_i)_{ca}
+             =-(J^{-1})_{ab}I_V=J_{ab}I_V .
+\]
+内层求和正是乘积 $BR_i$ 的第 $(q,a)$ 块，此处用到了 $BR_i=I$。
+\end{proof}
+
+\begin{remark}\label{rem:order}
+对于 $W'_2$，按 $00,01,10,11$ 的次序排列基向量，式~\eqref{eq:cancel} 中的两个矩阵为
+\[
+ R=\begin{pmatrix}1&0&0&2\\0&1&0&0\\0&0&1&0\\2&0&0&1\end{pmatrix},
+ \qquad
+ P=\frac13\begin{pmatrix}3&0&0&-2\\0&-1&0&0\\0&0&-1&0\\-2&0&0&3\end{pmatrix}.
+\]
+取 $a=0$、$b=1$，恒等式为 $P_{11}R_{00}-P_{01}R_{10}=I$。若交换每一项中两个因子的次序，则左端变为 $\operatorname{diag}(-1/3,7/3)$。
+\end{remark}
+
+\begin{proposition}[有限区间]\label{prop:finite}
+设 $m,n\ge1$ 为整数，$R_{-m},\ldots,R_n$ 均可逆，且对 $-m\le i<n$ 有 $R_{i+1}=D(R_i)$。则
+\begin{equation}\label{eq:window}
+                  w(R_0)\ge 2-\frac1m-\frac1{n+1}.
+\end{equation}
+\end{proposition}
+\newpage
+\begin{proof}
+\emph{相邻消去。}从下标 $-m$ 起，按下标递增的次序叠放前 $j$ 行。各行的横向因子彼此独立，竖向因子相同。记所得作用于 $H^{\otimes j}\otimes V$ 的乘积为 $A_j$。先施加 $A_j$，再用交替形式 $J$ 对任意两个相邻的横向因子作缩并，等价于先作缩并，再按原次序施加其余各行。事实上，缩并与其余各行的作用可交换，而式~\eqref{eq:cancel} 恰好消去所选的两行。
+
+各缩并映射的核在 $A_j$ 下均不变。由于 $\dim H=2$，固定其余指标后，核条件等价于 $01$ 与 $10$ 的系数相等，即交换这两个因子后张量不变。由于相邻对换生成对称群，诸核之交为 $\Sym^j H\otimes V$，这里将对称幂视为对称张量空间。记 $A_j$ 在该空间上的限制为 $C_j$，约定 $C_0=I_V$，此时横向空间为一维。由有限维性，各限制算子均可逆。
+
+\emph{核与商空间。}对 $1\le j\le m+n$，在 $\Sym^j H\otimes H$ 上对最后两个因子作缩并，得到短正合列
+\[
+ 0\longrightarrow\Sym^{j+1}H\longrightarrow
+ \Sym^j H\otimes H\xrightarrow{\ \kappa_j\ }
+ \Sym^{j-1}H\longrightarrow0 .
+\]
+缩并后前 $j-1$ 个因子仍对称。核条件要求最后两个因子也满足交换对称性，故核为 $\Sym^{j+1}H$。于是 $\kappa_j$ 的秩为 $2(j+1)-(j+2)=j$，恰为目标空间的维数。将此列与 $V$ 作张量积，则 $R_{-m+j}\star C_j$ 在核上的限制为 $C_{j+1}$。由式~\eqref{eq:cancel}，缩并消去最后两行，故
+\[
+ (\kappa_j\otimes I_V)(R_{-m+j}\star C_j)
+       =C_{j-1}(\kappa_j\otimes I_V).
+\]
+因此，在 $\kappa_j\otimes I_V$ 诱导的同构下，商空间上的算子对应于 $C_{j-1}$。
+
+\emph{离散凹性。}对 $0\le j\le m+n+1$，记 $x_j=w(C_j)$。对同一算子 $R_{-m+j}\star C_j$，先用核与商空间估计其长条泛函值的下界，再用有序叠放估计上界。由命题~\ref{prop:sub} 和命题~\ref{prop:stack} 得
+\begin{equation}\label{eq:conc}
+ x_{j+1}+x_{j-1}\le w(R_{-m+j}\star C_j)
+       \le w(R_{-m+j})x_j\le 2x_j .
+\end{equation}
+最后一步对新增行应用了引理~\ref{lem:w} 中的维数上界。因此斜率 $\Delta_j=x_j-x_{j-1}$ 单调不增。由引理~\ref{lem:w}，$x_j\ge0$ 且 $x_0=1$。若 $x_m=0$，则由式~\eqref{eq:conc} 得 $x_{m-1}=0$，依次递推即与 $x_0=1$ 矛盾。
+
+\emph{指定行的估计。}前 $m$ 行的下标依次为 $-m,\ldots,-1$，下一行恰为 $R_0$。在式~\eqref{eq:conc} 中取 $j=m$，保留因子 $w(R_0)$，移项得
+\[
+  (2-w(R_0))x_m\le 2x_m-x_{m-1}-x_{m+1}
+                         =\Delta_m-\Delta_{m+1}.
+\]
+若直接以 $2$ 代替 $w(R_0)$，则只能得到凹性。为估计斜率的下降量，将 $\Delta_m$ 和 $\Delta_{m+1}$ 分别与左、右两侧的平均斜率比较。左侧有 $m$ 步，右侧包括加入 $R_0$ 的一步，共有 $n+1$ 步。由斜率的单调性得
+\[
+ \Delta_m\le \frac{x_m-1}{m},\qquad
+ \Delta_{m+1}\ge\frac{x_{m+n+1}-x_m}{n+1}\ge-\frac{x_m}{n+1}.
+\]
+由于 $x_m>0$，可得
+\[
+ 0\le 2-w(R_0)
+ \le\frac{\Delta_m-\Delta_{m+1}}{x_m}
+ \le\frac1m+\frac1{n+1}-\frac1{m x_m}.
+\]
+舍去最后一项即得式~\eqref{eq:window}。
+\end{proof}
+
+\newpage
+\begin{proof}[定理~\ref{thm:main} 的证明]
+由引理~\ref{lem:orbit}，可对任意 $m,n\ge1$ 应用命题~\ref{prop:finite}。虽然 $x_j$ 依赖于区间，式~\eqref{eq:window} 左端的 $w(R_0)=w(R)$ 却与区间无关。令 $m=n\to\infty$，结合式~\eqref{eq:single} 和第~\ref{sec:axioms} 节所得的上界，得
+\[
+       2\le w(R)\le w_1(R)\le
+          \exp\big(F(U;\sq)/2-\log2\big)\le 2 .
+\]
+故各不等式均取等号，即 $F(U;\sq)=4\log 2$。
+\end{proof}
+
+\begin{remark}
+同余条件保证双向轨道存在。横向拼接和竖向叠放分别用到相应方向的平移不变性。对一般的 preflat，这两步仍需论证。横向空间的二维性在计算缩并映射的核时起关键作用。若 $\dim H=d$，则反对称张量子空间的维数为 $d(d-1)/2$。当 $d=2$ 时，任一非零的标量值交替形式在该子空间上的限制都是单射。当 $d>2$ 时，该限制必有非零的核。因此，更大字母表上的方形检验仍超出本文论证的范围。
+\end{remark}
+
+\par\bigskip{\centering\bfseries 研究过程与核验范围\par}\smallskip
+
+\emph{研究分工。}研究者发起并组织本项目，参与选题、研究路线的取舍和稿件修订，安排证明复核并在本机运行验证。长条泛函的构造、两个比较不等式及离散凹性论证的主要推导由 OpenAI 的 ChatGPT 和 Codex 完成。两者也参与了文献检索、论文撰写和 Lean 代码编写。
+
+\emph{核验范围。}二元主定理及针对四类泛函的坐标推论已通过本机 Lean 核验。命题~\ref{prop:sub} 的形式化证明采用有限二项式估计，正文采用熵极限。原文定义与坐标条件的对应仍需人工核对。第三方复核材料以工作稿 0.1 为准，本稿尚未完成独立验收。
+
+\emph{版本说明。}本文沿用文献 \cite{Eto} 第二版的编号。该文第三版第 38 页仍将方形检验列为问题 7.13。本文只处理二元情形。
+
+\begin{thebibliography}{99}
+\bibitem{Banica}
+T.~Banica, \emph{Hopf algebras and subfactors associated to vertex models},
+\href{https://arxiv.org/abs/math/9804016}{arXiv:math/9804016} (1998).
+
+\bibitem{Chirvasitu}
+A.~Chirvasitu, \emph{Grothendieck rings of universal quantum groups},
+\href{https://arxiv.org/abs/1006.3464}{arXiv:1006.3464} (2010).
+
+\bibitem{Eto}
+T.~Eto, \emph{The integers we thought we knew: Arithmetic tensor geometry
+through the proofs of Alp\"oge and OpenAI},
+\href{https://hexagonmath.org/2612.04265v2}{Hexagon 2612.04265v2} (2026). 另见 \href{https://hexagonmath.org/pdf/2612.04265v3\#page=38}{第三版，第 38 页}。
+
+\bibitem{Nilsson}
+W.~Nilsson, \emph{Which arithmetic tensor prices and local laws can
+OpenAI and AAC share?} Research draft, V88,
+\nilfile{transverse}{Sending two terminals far away},
+\nilfile{binarydual}{Three bits for every binary lift of the crossing wires},
+and \nilfile{oblique}{An improved geometric lower bound on every square lift}.
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/pull/53}{GitHub PR 53},
+revision \texttt{8088f17} (2026).
+
+\bibitem{EUC}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{preprint, 24 November 2026}.
+
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L2030-L2060}{11 December 2026 edition},
+theorem on modular approximation of shared labels.
+\end{thebibliography}
+\end{document}

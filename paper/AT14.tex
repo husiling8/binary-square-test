@@ -1,0 +1,676 @@
+\documentclass[11pt,reqno,oneside,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,graphicx}
+\usepackage[a4paper,textwidth=150mm,textheight=237mm,centering,headsep=7mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Strip functionals and the binary square test in arithmetic tensor geometry}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sq}{y_{\mathrm{sq}}}
+\newcommand{\nilfile}[2]{\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/8088f176cf51e87737ba83486e5e673a29f5b7a1/research/v88/#1.md}{#2}}
+\newcommand{\paperdate}{23 December 2026}
+\title[Strip functionals and the binary square test]{Strip functionals and the binary square test\\ in arithmetic tensor geometry}
+\date{Human--AI collaboration, discussion draft 0.3, \paperdate}
+\keywords{Arithmetic tensor geometry, tensor restriction, spectral points, partial transpose}
+\setlength{\emergencystretch}{1em}
+\makeatletter
+\def\@settitle{\begin{center}\Large\bfseries\@title\end{center}}
+\makeatother
+\linespread{1.032}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Place the four binary legs of an integral tensor at the vertices of a
+square with diagonals of length two. Suppose that reduction modulo
+two gives two identity wires joining opposite vertices. We prove that
+every translation-invariant rational preflat on the plane assigns the
+tensor the value $4\log 2$. This answers Eto's binary square test
+affirmatively for every flat.
+
+We associate a strip functional to an invertible operator acting
+along a row. It is superadditive across a horizontal invariant
+subspace and its quotient, and submultiplicative under ordered
+stacking. In horizontal dimension two, an alternating contraction
+turns these comparisons into a discrete concavity estimate.
+Any deficit in the strip value of a prescribed row forces a drop in
+slope. Extending the row sequence in both directions forces this
+deficit to vanish.
+\end{abstract}
+\maketitle
+\markboth{STRIP FUNCTIONALS AND THE BINARY SQUARE TEST}{STRIP FUNCTIONALS AND THE BINARY SQUARE TEST}
+
+\section{The square test}
+Place four legs, in the order left, right, bottom, top, at
+\[
+ \sq=\big((-1,0),(1,0),(0,-1),(0,1)\big).
+\]
+For a finite alphabet $Q$ let $(X_Q)_{ii'jj'}=\delta_{ii'}\delta_{jj'}$.
+Thus $X_Q$ consists of two independent identity wires, each on a
+diagonal. The normalization of a wire gives $F(X_Q;\sq)=4\log|Q|$.
+All logarithms are natural.
+
+Eto \cite[Problem 7.13]{Eto} asks whether this value persists under
+arbitrary integral changes by even entries. The upper bound follows
+by sending four wires from the centre. The difficulty is to obtain the
+lower bound for each functional without assuming modularity.
+
+\begin{theorem}\label{thm:main}
+Let $|Q|=2$ and $U\in\Z^{Q^4}$ satisfy $U\equiv X_Q\pmod 2$ entrywise.
+For every translation-invariant rational preflat $F$ on the plane,
+\[
+                         F(U;\sq)=4\log 2 .
+\]
+In particular the conclusion holds for each of the four classes in
+\cite[Problem 7.13]{Eto}.
+\end{theorem}
+
+Indeed, every flat is translation invariant by \cite[Theorem A.11(c)]{Eto}.
+The other three classes $\mathcal G_{\mathrm{Alp}}$, $\mathcal G_{\R^2}$ and $\mathcal G_{\mathrm{EUC}}$ in the question restrict to flats on nonzero
+rational tensors by \cite[Proposition 3.10 and Remark A.15]{Eto}.
+
+For example, writing $e_{ii'jj'}$ for coordinate tensors, the theorem gives
+the exact value for
+\[
+                    W'_2=X_{\{0,1\}}+2e_{0101}+2e_{1010}.
+\]
+The two extra entries lie off the support of the wires. Eto
+\cite[Remark 7.14]{Eto} gives the interval $[2\sqrt{2},4]$ in bits for
+general flats. The upper endpoint is $4\log2$ in our units. Exchanging the two letters on each of the second and fourth legs
+carries $W'_2$ to Eto's $W_2$, the sum of the two pairings by opposite edges.
+Thus $W_2$ also has value $4\log2$. This example will test the order of matrix
+multiplication in Remark~\ref{rem:order}.
+
+\subsection*{How a deficit forces a drop in slope}
+Read $U$ as a matrix $R$ with the left and bottom legs as inputs.
+It is invertible since it reduces to the identity modulo two. Pass
+a horizontal register through a row of independent vertical
+registers, applying $R$ once in each column. After subtracting the
+vertical wire cost per unit length, we exponentiate the remaining
+rate and let the height tend to infinity. This defines the strip functional $w$ of Section~\ref{sec:strip}.
+The single-column estimate \eqref{eq:single} and the bound from the
+centre give
+\[
+ w(R)\le \exp\big(F(U;\sq)/2-\log 2\big)\le 2 .
+\]
+Thus it suffices to show that the deficit $2-w(R)$ vanishes.
+
+We compare the same stack of rows in two ways. For an invariant
+horizontal subspace, let $R'$ and $R''$ denote the restriction
+and the induced quotient operator. Write $P\star R$ for stacking
+with $R$ acting first. Section~\ref{sec:comp} proves
+\begin{equation}\label{eq:pair}
+ w(R)\ge w(R')+w(R''),\qquad w(P\star R)\le w(P)w(R).
+\end{equation}
+The first comparison requires a way to tell every column which
+branch to follow. A label shared by the two ends of a long strip
+can be copied to all columns at a cost per unit length tending to
+zero. This is why the length limit comes first.
+
+To use both inequalities together, embed $R_0=R$ in a sequence
+$R_{-m},\ldots,R_n$ obtained by inversion and a conjugated partial
+transpose. The congruence allows arbitrary $m,n\ge1$. Stack the first
+$j$ rows and restrict their horizontal registers to symmetric tensors.
+Write $x_j$ for the strip value of this restriction, with $x_0=1$.
+Adding the next row gives two operators we already know. An alternating
+contraction deletes the last two rows on the quotient, leaving $j-1$
+rows. Its kernel gives the symmetric restriction for $j+1$ rows.
+Consequently
+\[
+ x_{j+1}+x_{j-1}\le w(R_{-m+j})x_j\le 2x_j
+ \qquad(1\le j\le m+n).
+\]
+The slopes $\Delta_j=x_j-x_{j-1}$ are nonincreasing.
+At $j=m$ the new row is precisely $R$. Retaining its value gives
+\[
+             (2-w(R))x_m\le\Delta_m-\Delta_{m+1}.
+\]
+A positive deficit would therefore force a drop in slope proportional
+to $x_m$. Yet the sequence is nonnegative on both sides of $m$.
+Comparing slopes with their averages on the two sides gives, as in the proof of
+Proposition~\ref{prop:finite},
+\[
+  0\le 2-w(R)\le\frac{\Delta_m-\Delta_{m+1}}{x_m}
+              \le\frac1m+\frac1{n+1}.
+\]
+Here $x_m>0$ follows from concavity and $x_0=1$. The sequence changes
+with the interval. The deficit of the prescribed row stays fixed,
+so letting both ends recede proves the theorem.
+
+\subsection*{Related work}
+
+The shared-label construction of OpenAI \cite[Proposition 5.2]{EUC}
+and Eto's copying argument \cite[Section 7.3]{Eto} motivate the proof
+of the first inequality. In another direction, the modular approximation
+theorem for shared labels \cite{ATG} gives a bound on a supremum of
+ordinary prices under a modular existence hypothesis. Our question
+concerns each individual flat.
+
+We share the use of type labels and inverse partial transposes with
+Nilsson, who uses an exact sequence
+for adjacent pairs to obtain discrete concavity and a finite-depth
+bound \cite[binarydual, §§3--5]{Nilsson}. His oblique estimate \cite[oblique, §1]{Nilsson} gives
+$(1+\sqrt5)\log 2$ at the binary square under the preflat axioms
+alone. We use translation invariance in both directions.
+Taking the length limit at fixed height lets us optimize the type
+proportions in the first comparison of \eqref{eq:pair}. The second
+retains the value of the added row, which we can place arbitrarily
+far from both ends.
+
+\section{Placed tensors and interpolation}\label{sec:axioms}
+All vector spaces are finite dimensional over $\Q$, with bases fixed
+when identifying tensors with arrays. We recall the conventions
+of \cite[Definitions 3.1--3.2]{Eto}. A placement assigns a point
+of $\R^2$ to each leg. A rational preflat assigns real values to placed
+rational tensors according to the following rules.
+\begin{itemize}
+\item The zero tensor has value zero. A local linear map on each leg
+cannot increase the value if the output tensor is nonzero.
+\item The legwise tensor product of two nonzero tensors on the same
+placed legs has value the sum of their values.
+\item For a map of finite leg sets and a placement of the target set,
+grouping the source legs over each fibre preserves the value computed
+at the pulled-back placement. An empty fibre gives a trivial leg.
+\item The two-letter identity wire between $p$ and $q$ has value
+$|p-q|\log2$, where $|\cdot|$ is Euclidean length.
+\end{itemize}
+Our only additional assumption is invariance under simultaneous
+translation of all legs. No rotation or dilation invariance is used.
+We suppress the placement when it is clear.
+
+Group legs by site and use the empty-fibre rule to pad missing
+sites with trivial legs. On this common placement, values add under
+products and contractions at a site are local maps.
+Nonzero pure
+tensors have value zero by local equivalence with their squares.
+Selecting one nonzero coefficient thus proves nonnegativity.
+Write $E_m(p,q)=\sum_{i=1}^m e_i\otimes e_i$ for an identity wire.
+Taking $r$ copies, then comparing $m^r$ with the two bracketing
+powers of two by coordinate restriction, gives
+\begin{equation}\label{eq:wire}
+                         F(E_m(p,q))=|p-q|\log m.
+\end{equation}
+Adding such a wire and pairing at $p$ transports an $m$-dimensional
+leg to $q$ at cost at most \eqref{eq:wire}. This also proves the
+upper bound in Theorem~\ref{thm:main} by transport from the origin.
+
+We use the following interpolation argument twice. It selects the
+desired label in Section~\ref{sec:copy} and isolates the diagonal
+blocks in Proposition~\ref{prop:sub}.
+
+\begin{lemma}\label{lem:lead}
+Apply local rational Laurent polynomial matrices in one variable to
+a fixed tensor $T$. If the first nonzero coefficient of the resulting
+tensor is $B$, then $F(B)\le F(T)$.
+\end{lemma}
+\begin{proof}
+Clear negative powers by monomial factors at the sites. Write the
+output as $P(t)=t^a B+\cdots$ of degree at most $D$. In
+$P(t)^{\otimes r}$ the coefficient of $t^{ra}$ is $B^{\otimes r}$.
+It is a rational linear combination of evaluations at $rD+1$ distinct
+nonzero rational points.
+
+To implement this combination, send wires with $rD+1$ letters
+from one fixed site to the other sites. At the source retain equal
+labels on all the wires and make the common index available there
+as well. At each site apply the tensor power of the local matrix
+selected by this index. Put each interpolation coefficient at one
+site and erase the labels by the all-ones functional. This is a
+single local restriction of the augmented tensor, with nonzero output.
+If the sum of the wire lengths is $C$, then
+\[
+                 rF(B)\le rF(T)+C\log(rD+1).
+\]
+Here $D$ and all sites are fixed before $r\to\infty$.
+\end{proof}
+
+\section{Copying an endpoint label}\label{sec:copy}
+Suppose $T$ carries the same $m$-valued basis label at sites $A,B$.
+Thus $T=\sum_i e_i^A\otimes e_i^B\otimes T_i$, where the remaining
+data, including extra legs at the endpoints, may depend on $i$.
+Let $T'$ retain one more copy of the label at $z$. Why should the cost
+depend only on the extra distance travelled via $z$? We send two
+labels from $z$, one to each end. One index supplies the copy at $z$.
+The other survives as an independent identity wire between $A$ and
+$B$, whose value we can subtract from the cost of the two wires.
+
+\begin{lemma}\label{lem:copy}
+For nonzero $T$ as above,
+\[
+ F(T')\le F(T)+\big(|A-z|+|B-z|-|A-B|\big)\log m.
+\]
+\end{lemma}
+\begin{proof}
+In $\ell$ copies combine the labels at each endpoint into a single
+index $0\le i<M=m^\ell$. Send two wires from $z$ to $A$ and $B$,
+with labels $x\in[0,2M-2]$ and $y\in[1-M,M-1]$, respectively.
+All label intervals are integral. At $z$ keep only pairs
+\[
+               x=s+u,\qquad y=s-u,\qquad 0\le s,u<M .
+\]
+Output $s$ there. The endpoints keep their original data and output
+additional labels $x-i$ and $i-y$, respectively, suppressing terms
+outside $[0,M-1]$. Apply local powers of $t$ with exponents
+\[
+  2xy\quad(z),\qquad x^2+2i^2-4ix\quad(A),\qquad
+  y^2+2i^2-4iy\quad(B).
+\]
+The total exponent is $(x+y-2i)^2=4(s-i)^2$. At degree zero $s=i$,
+both extra labels are $u$, and every $u$ occurs once for each $i$.
+The original data are independent of $u$. The constant coefficient
+is therefore $(T')^{\otimes\ell}\otimes E_M(A,B)$ after relabelling.
+By Lemma~\ref{lem:lead},
+\[
+ \ell F(T')+|A-B|\log M
+ \le\ell F(T)+\big(|A-z|+|B-z|\big)\log(2M-1).
+\]
+Divide by $\ell$ and let it tend to infinity.
+\end{proof}
+
+\section{The strip functional}\label{sec:strip}
+Let $V=\Q^2$ throughout. Allow the horizontal space $K$ to have any
+positive dimension $d$. For $R\in\GL(K\otimes V)$, $g\ge1$ integral
+and $h>0$, put
+\[
+ A=(0,0),\quad B=(2g,0),\qquad z_j^\pm=(2j-1,\pm h)
+          \quad(1\le j\le g).
+\]
+The placed tensor $S_{g,h}(R)$ in Figure~\ref{fig:strip} consists of the matrix coefficients of
+\[
+        R_{K,V_g}\cdots R_{K,V_1}\quad\text{on}\quad
+        K\otimes V_1\otimes\cdots\otimes V_g .
+\]
+The horizontal input and output are at $A,B$, and the input and
+output of $V_j=V$ are at $z_j^-,z_j^+$. All these products are invertible.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.91\linewidth]{strip.pdf}
+\caption{A five-column strip. The cost bound for sending a label to
+$z_3^+$ uses the dashed path length minus $|A-B|$.}
+\label{fig:strip}
+\end{figure}
+
+Let $b_{g,h}$ be the sum over all $2g$ vertical endpoints $z$ of
+$|A-z|+|B-z|-2g$. Since $\sqrt{x^2+h^2}-x\le h^2/(2x)$ for $x>0$,
+\begin{equation}\label{eq:detour}
+ 0\le b_{g,h}\le 2h^2\sum_{j=1}^g(2j-1)^{-1}=O_h(\log(g+1)).
+\end{equation}
+Lemma~\ref{lem:copy} may be applied successively, keeping all previous
+copies. Thus a common $m$-letter label at $A,B$ can reach every
+vertical endpoint for an additional cost at most $b_{g,h}\log m$.
+
+\begin{definition}\label{def:w}
+Set $f_g(h)=F(S_{g,h}(R))$ and define
+\[
+ w_h(R)=\exp\left(\lim_{g\to\infty}\frac{f_g(h)}{2g}-h\log2\right),
+ \qquad w(R)=\lim_{h\to\infty} w_h(R).
+\]
+\end{definition}
+
+To see the normalization, take $I=I_{K\otimes V}$. There is one
+horizontal identity wire of length $2g$ and there are $g$ vertical
+wires of length $2h$. By \eqref{eq:wire} and additivity,
+\[
+ F(S_{g,h}(I))=2g\log d+2gh\log 2,\qquad w_h(I)=w(I)=d.
+\]
+Division by $2g$ makes the vertical contribution $h\log 2$.
+Subtracting it and exponentiating recovers the horizontal dimension.
+
+\begin{lemma}\label{lem:w}
+Both limits exist, $0<w_h(R)\le d$, and $0\le w(R)\le d$.
+For $d=1$ one has $w(R)=1$. In all dimensions,
+\begin{equation}\label{eq:single}
+ w(R)\le w_1(R)\le \exp\big(F(R;\sq)/2-\log2\big),
+\end{equation}
+where the four legs are the horizontal input, horizontal output,
+vertical input and vertical output.
+\end{lemma}
+\begin{proof}
+Translate a second strip to the right and contract the common
+horizontal endpoint. This gives $f_{g+l}(h)\le f_g(h)+f_l(h)$.
+The subadditive limit is the infimum of $f_g(h)/(2g)$ and is
+nonnegative. Sending wires from the centre of a single column
+costs $2\log d+2h\log2$. A column of half-height one is a translate
+of the square. Moving all vertical ends outward by $u>0$ costs at
+most $2gu\log2$, so $w_{h+u}\le w_h$. These facts give the stated
+bounds and limits. When $d=1$, independent changes of basis reduce
+the columns to vertical identity wires of total value $2gh\log2$.
+\end{proof}
+
+\section{Two comparisons for the same functional}\label{sec:comp}
+Conjugating the horizontal register by a fixed change of basis
+does not change $w_h$ or $w$. The intermediate basis changes
+cancel in the product, leaving invertible maps at the two endpoints.
+We may therefore adapt a basis to a horizontal subspace.
+
+\begin{proposition}[Subspace and quotient]\label{prop:sub}
+Suppose $R$ preserves $K'\otimes V$ for a proper nonzero subspace
+$K'\subset K$. Write $R_1,R_2$ for the induced operators on
+$K'\otimes V$ and $(K/K')\otimes V$, respectively. Then
+\begin{equation}\label{eq:sub}
+              w(R)\ge w(R_1)+w(R_2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Isolate the two blocks.}
+Choose a rational complement to $K'$. The diagonal blocks are
+invertible. For any fixed vertical input and output words, the
+horizontal matrix of the strip is a product of upper block
+triangular matrices, with diagonal blocks the corresponding
+matrices of $T_i=S_{g,h}(R_i)$. Conjugate that product by
+$G(t)=\operatorname{diag}(tI_{K'},I_{K/K'})$ using $G(t)$ on the
+output leg and $G(t)^{-T}$ on the input leg. By Lemma~\ref{lem:lead},
+the block diagonal tensor $T$ satisfies $F(T)\le f_g(h)$.
+
+The two branches of $T$ share their vertical spaces. Only the
+horizontal ends have a branch label. If their dimensions are $d_1,d_2$,
+embed the $a$th basis vector in block $i$ as $e_i\otimes e_a$
+in $\Q^2\otimes\Q^{\max(d_1,d_2)}$ at either end. The linear left inverse
+kills the unused coordinates. Thus making the label explicit
+preserves value even for unequal block sizes.
+
+\emph{Fix a type.}
+Take $N$ copies of $T$. Each copy has the same branch at its
+two ends because all off-diagonal blocks have disappeared. At both ends project onto the branch
+words with exactly $k$ occurrences of branch one. These words have
+disjoint horizontal supports and nonzero component tensors. Give
+the same numbering to the words at both ends, with $M=\binom Nk$
+possible numbers. For instance, when $N=3$ and $k=2$, the words
+$112,121,211$ share the same type but receive three distinct numbers.
+
+\emph{Copy the word and reorder the factors.}
+Copy the number to every vertical endpoint at cost at most
+$b_{g,h}\log M$. Knowing only $k$ would not tell a column which
+positions to permute. For the word $121$, for example, every site
+must put the copies in the order $1,3,2$.
+
+For each word, put its positions of type one first, preserving the
+order within each type. Apply this permutation to the $N$ factors
+at every site, controlled by the word number. These are local linear
+maps, and the same permutation is used at every column. At the
+horizontal sites remove the padding within each block, retaining
+the word number. Erase the vertical numbers by all-ones functionals.
+The reordered data now depend only on the type. The two horizontal
+labels still distinguish the $M$ words, so summing over the words
+produces an independent wire. The output is exactly
+\[
+           E_M(A,B)\otimes T_1^{\otimes k}\otimes T_2^{\otimes(N-k)} .
+\]
+Consequently
+\begin{equation}\label{eq:type}
+ N f_g(h)\ge kF(T_1)+(N-k)F(T_2)+(2g-b_{g,h})\log\binom Nk.
+\end{equation}
+
+\emph{Recover the sum.}
+In \eqref{eq:type} the wire earns $2g\log M$ and copying costs at most
+$b_{g,h}\log M$. First fix $g,h$ and take $N\to\infty$ with $k/N\to t\in(0,1)$.
+The logarithm of the binomial coefficient divided by $N$ tends
+to $\mathcal H(t)=-t\log t-(1-t)\log(1-t)$. Divide the resulting
+inequality by $2g$ and send $g\to\infty$ at fixed $h$. By
+\eqref{eq:detour}, after subtracting $h\log2$ we obtain
+\[
+ \log w_h(R)\ge t\log w_h(R_1)+(1-t)\log w_h(R_2)+\mathcal H(t).
+\]
+Both finite-height values are positive. The right side is maximized
+at $t=w_h(R_1)/(w_h(R_1)+w_h(R_2))$. Exponentiating yields
+$w_h(R)\ge w_h(R_1)+w_h(R_2)$. Now let $h\to\infty$. This order
+avoids taking the logarithm of a possibly vanishing limit.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.93\linewidth]{stack.pdf}
+\caption{Ordered stacking for $h>k$. The vertical wires meet at $y=h-k$,
+with $R$ acting first. The four outer arrows move the horizontal ends
+to $y=0$, by $k$ for $R$ and by $h$ for $P$.}
+\label{fig:stack}
+\end{figure}
+
+\begin{proposition}[Ordered stacking]\label{prop:stack}
+Let $P\in\GL(L\otimes V)$, and let $P\star R=P_{L,V}R_{K,V}$
+act on $K\otimes L\otimes V$. Then
+\begin{equation}\label{eq:stack}
+                         w(P\star R)\le w(P)w(R).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Figure~\ref{fig:stack} shows how to join the strips. Give the $R$-strip half-height $h$ and centre line $y=-k$, and
+the $P$-strip half-height $k$ and centre line $y=h$. Translation
+invariance preserves both values. Pair the vertical legs along
+$y=h-k$. Writing $R_j=R_{K,V_j}$ and $P_j=P_{L,V_j}$ gives
+\[
+ (P_g\cdots P_1)(R_g\cdots R_1)=(P_gR_g)\cdots(P_1R_1).
+\]
+Only $P_i$ and $R_j$ with $i\ne j$ have been interchanged.
+They act on disjoint factors. Move the four horizontal ends to
+the common centre line and group the two legs at each end. Hence
+\begin{align*}
+ F(S_{g,h+k}(P\star R))
+ &\le F(S_{g,h}(R))+F(S_{g,k}(P))\\
+ &\qquad +2k\log\dim K+2h\log\dim L .
+\end{align*}
+At fixed $h,k$ the last two terms disappear after division by
+$2g$ and passage to the limit. The vertical contributions add,
+so $w_{h+k}(P\star R)\le w_k(P)w_h(R)$. Take $h=k\to\infty$.
+\end{proof}
+
+\section{Binary cancellation and discrete concavity}\label{sec:binary}
+Set $H=\Q^2$ and identify $Q$ with $\{0,1\}$. With no change of
+positions, read the original tensor as the matrix
+\[
+                   R_{i'j',ij}=U_{ii'jj'} .
+\]
+Let $t_H$ transpose just the horizontal indices. Define
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \tau(X)=(J\otimes I)X^{t_H}(J^{-1}\otimes I),
+ \qquad D(X)=\tau(X^{-1}).
+\]
+Iterated inverse partial transposes occur in the theory of vertex
+models \cite[Theorem 1.1]{Banica}. For related adjacent dual
+pairings see \cite[Section 4]{Chirvasitu}. We give the linear
+algebra for the ordered product explicitly.
+
+\begin{lemma}\label{lem:orbit}
+Under the assumptions of Theorem~\ref{thm:main}, the orbit
+$R_i=D^i(R)$ exists in $\GL(H\otimes V)$ for all $i\in\Z$.
+For $P=D(R_i)$, write $(R_i)_{ca}$ and $P_{db}$ for vertical
+matrix blocks indexed by horizontal output and input. Then
+\begin{equation}\label{eq:cancel}
+               \sum_{c,d}J_{cd}P_{db}(R_i)_{ca}=J_{ab}I_V .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a two-by-two block matrix,
+\[
+ \tau\begin{pmatrix}A&B\\ C&E\end{pmatrix}
+       =\begin{pmatrix}E&-B\\-C&A\end{pmatrix}.
+\]
+This involution preserves $I+2M_4(\Z_{(2)})$. Inversion also
+preserves this set since every determinant in it is a unit in the
+local ring. Thus both $D$ and $D^{-1}(Y)=(\tau(Y))^{-1}$ act on
+the set, which contains $R$. This is the only use of the congruence.
+
+For the cancellation identity we only need $R_i$ to be invertible
+and $P=D(R_i)$. Put $B=R_i^{-1}$. Since the entries of $J$ are scalars,
+$P_{db}=\sum_{p,q}J_{dp}B_{qp}(J^{-1})_{qb}$. The left side
+of \eqref{eq:cancel} equals
+\[
+ -\sum_q (J^{-1})_{qb}\sum_c B_{qc}(R_i)_{ca}
+             =-(J^{-1})_{ab}I_V=J_{ab}I_V .
+\]
+The inner sum uses $BR_i=I$ in this order.
+\end{proof}
+
+\begin{remark}\label{rem:order}
+For $W'_2$ the two matrices in \eqref{eq:cancel}, in the order
+$00,01,10,11$, are
+\[
+ R=\begin{pmatrix}1&0&0&2\\0&1&0&0\\0&0&1&0\\2&0&0&1\end{pmatrix},
+ \qquad
+ P=\frac13\begin{pmatrix}3&0&0&-2\\0&-1&0&0\\0&0&-1&0\\-2&0&0&3\end{pmatrix}.
+\]
+For $a=0$, $b=1$ the identity reads $P_{11}R_{00}-P_{01}R_{10}=I$.
+Reversing the two factors in each product would instead give
+$\operatorname{diag}(-1/3,7/3)$.
+\end{remark}
+
+\begin{proposition}[Finite interval]\label{prop:finite}
+Let $m,n\ge1$ be integers. Suppose $R_{-m},\ldots,R_n$ are invertible
+with $R_{i+1}=D(R_i)$ throughout this interval. Then
+\begin{equation}\label{eq:window}
+                  w(R_0)\ge 2-\frac1m-\frac1{n+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Adjacent cancellation.}
+Stack the first $j$ rows in increasing order starting at $-m$,
+using separate horizontal factors and a common vertical factor.
+Call the product $A_j$ on $H^{\otimes j}\otimes V$. Contracting
+two adjacent horizontal factors by the form $J$ after applying
+$A_j$ is equivalent to contracting them first and then applying
+the remaining rows in their original order. Indeed the contraction
+passes through every other row, and \eqref{eq:cancel} removes the
+chosen pair.
+
+The kernel of each such contraction is invariant. For a binary
+space the kernel condition equates the coefficients of $01$ and
+$10$ with all other indices fixed. The common kernel is therefore
+$\Sym^j H\otimes V$, where symmetric powers are realized as
+symmetric tensors. Let $C_j$ denote the restriction of $A_j$ to
+this space, with $C_0=I_V$ on a one-dimensional horizontal space.
+All restrictions are invertible by finite dimensionality.
+
+\emph{The two adjacent terms.}
+For $1\le j\le m+n$, contract the last two factors to obtain
+the exact sequence
+\[
+ 0\longrightarrow\Sym^{j+1}H\longrightarrow
+ \Sym^j H\otimes H\xrightarrow{\ \kappa_j\ }
+ \Sym^{j-1}H\longrightarrow0 .
+\]
+The first $j-1$ legs remain symmetric. The kernel imposes the
+last adjacent symmetry, and the rank is $2(j+1)-(j+2)=j$,
+the dimension of the target. With $V$ restored,
+$R_{-m+j}\star C_j$ restricts to $C_{j+1}$ on the kernel.
+By \eqref{eq:cancel}, contraction deletes the last two rows, giving
+\[
+ (\kappa_j\otimes I_V)(R_{-m+j}\star C_j)
+       =C_{j-1}(\kappa_j\otimes I_V).
+\]
+Thus $\kappa_j\otimes I_V$ identifies the quotient action with $C_{j-1}$.
+
+\emph{Discrete concavity.}
+Write $x_j=w(C_j)$ for $0\le j\le m+n+1$. Apply the subspace
+comparison to the kernel and quotient just described, then the
+stacking comparison to the same operator. Propositions~\ref{prop:sub} and
+\ref{prop:stack} now give
+\begin{equation}\label{eq:conc}
+ x_{j+1}+x_{j-1}\le w(R_{-m+j}\star C_j)
+       \le w(R_{-m+j})x_j\le 2x_j .
+\end{equation}
+The last inequality uses the dimension bound only for the new row.
+It implies that $\Delta_j=x_j-x_{j-1}$ is nonincreasing.
+By Lemma~\ref{lem:w}, $x_j\ge0$ and $x_0=1$. If $x_m=0$,
+\eqref{eq:conc} forces $x_{m-1}=0$, and iteration contradicts $x_0=1$.
+
+\emph{The deficit of the prescribed row.}
+The first $m$ rows have indices $-m,\ldots,-1$. At the next step
+we keep the actual value of $R_0$ in \eqref{eq:conc}. Rearranging gives
+\[
+  (2-w(R_0))x_m\le 2x_m-x_{m-1}-x_{m+1}
+                         =\Delta_m-\Delta_{m+1}.
+\]
+Replacing $w(R_0)$ by $2$ too early would give only concavity.
+To bound the drop in slope, compare the last slope on the left
+and the first on the right with the respective averages. There are
+$m$ steps on the left and $n+1$ on the right, including the step
+that adds $R_0$. Thus
+\[
+ \Delta_m\le \frac{x_m-1}{m},\qquad
+ \Delta_{m+1}\ge\frac{x_{m+n+1}-x_m}{n+1}\ge-\frac{x_m}{n+1}.
+\]
+Since $x_m>0$, we conclude that
+\[
+ 0\le 2-w(R_0)
+ \le\frac{\Delta_m-\Delta_{m+1}}{x_m}
+ \le\frac1m+\frac1{n+1}-\frac1{m x_m}.
+\]
+Dropping the last term gives \eqref{eq:window}.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:orbit} supplies all finite intervals.
+Although $x_j$ depends on the interval, the left side of
+\eqref{eq:window} is fixed. Taking $m=n\to\infty$ and using
+\eqref{eq:single} and the centre construction gives
+\[
+       2\le w(R)\le w_1(R)\le
+          \exp\big(F(U;\sq)/2-\log2\big)\le 2 .
+\]
+This proves the equality.
+\end{proof}
+
+\begin{remark}
+The congruence supplies the orbit. Translation invariance is used
+separately to join strips horizontally and to stack them vertically.
+For a general preflat these comparisons require further justification.
+The dimension restriction enters in the kernel calculation. When
+$\dim H=d$, the alternating part has dimension $d(d-1)/2$.
+A single nonzero scalar alternating form detects this entire part for $d=2$,
+but has a nontrivial kernel on it for $d>2$. Thus the argument does
+not settle the square test for larger alphabets.
+\end{remark}
+
+\par\bigskip{\centering\bfseries Research contributions and verification\par}\smallskip
+{\small
+\emph{Contributions.} The researcher initiated and coordinated the project, helped select the problem and research directions, participated in revisions, arranged proof checks and ran the verification locally. OpenAI's ChatGPT and Codex carried out the main derivations of the strip functional, the two comparisons and the discrete concavity argument. They also contributed to the literature search, writing and Lean code.
+
+\emph{Scope.} Lean checked the binary theorem and the coordinate implications for the four classes locally. For Proposition~\ref{prop:sub}, Lean uses a finite binomial estimate where the paper uses an entropy limit. Matching the original definitions to the coordinate hypotheses requires human review. The third-party review materials cover draft 0.1. Independent verification of this draft is pending.
+
+\emph{Versions.} References to \cite{Eto} use the numbering of version 2. The square test also appears as Problem 7.13 on page 38 of version 3. We treat only the binary case.\par}
+
+\begin{thebibliography}{99}
+\bibitem{Banica}
+T.~Banica, \emph{Hopf algebras and subfactors associated to vertex models},
+\href{https://arxiv.org/abs/math/9804016}{arXiv:math/9804016} (1998).
+
+\bibitem{Chirvasitu}
+A.~Chirvasitu, \emph{Grothendieck rings of universal quantum groups},
+\href{https://arxiv.org/abs/1006.3464}{arXiv:1006.3464} (2010).
+
+\bibitem{Eto}
+T.~Eto, \emph{The integers we thought we knew: Arithmetic tensor geometry
+through the proofs of Alp\"oge and OpenAI},
+\href{https://hexagonmath.org/2612.04265v2}{Hexagon 2612.04265v2} (2026). See also \href{https://hexagonmath.org/pdf/2612.04265v3\#page=38}{v3, p.~38}.
+
+\bibitem{Nilsson}
+W.~Nilsson, \emph{Which arithmetic tensor prices and local laws can
+OpenAI and AAC share?} Research draft, V88,
+\nilfile{transverse}{Sending two terminals far away},
+\nilfile{binarydual}{Three bits for every binary lift of the crossing wires},
+and \nilfile{oblique}{An improved geometric lower bound on every square lift}.
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/pull/53}{GitHub PR 53},
+revision \texttt{8088f17} (2026).
+
+\bibitem{EUC}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{preprint, 24 November 2026}.
+
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L2030-L2060}{11 December 2026 edition},
+theorem on modular approximation of shared labels.
+\end{thebibliography}
+\end{document}

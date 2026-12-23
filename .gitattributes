@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+# Preserve the exact bytes of the reviewed Lean inputs across checkouts.
+*.lean -text
+*.ps1 -text
+lean-toolchain -text
