@@ -8,7 +8,7 @@ import os
 fonts=Path(os.environ.get("WINDIR","C:/Windows"))/"Fonts"
 pdfmetrics.registerFont(TTFont("T",str(fonts/"timesi.ttf")))
 c=Canvas("stack.pdf",pagesize=(394,140),invariant=True,initialFontName="T")
-c.setAuthor("")
+c.setAuthor("Lanqing")
 c.setTitle("Ordered stacking of two strips")
 ink=HexColor("#14212a")
 steel=HexColor("#32637a")

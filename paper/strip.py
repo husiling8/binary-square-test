@@ -10,7 +10,7 @@ pdfmetrics.registerFont(TTFont("Label", str(fonts / "timesi.ttf")))
 pdfmetrics.registerFont(TTFont("Number", str(fonts / "times.ttf")))
 c = Canvas("strip.pdf", pagesize=(394,111), invariant=True, initialFontName="Label")
 c.setTitle("A strip with five columns")
-c.setAuthor("")
+c.setAuthor("Lanqing")
 ink, shade = HexColor("#14212a"), HexColor("#32637a")
 def segment(x,y,X,Y,color=ink,lw=.72):
     c.setStrokeColor(color)

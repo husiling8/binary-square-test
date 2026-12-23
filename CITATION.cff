@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the AT14 discussion draft. Lanqing (岚清) is a single research name."
+title: "AT14 — Lean formalization of the binary square test"
+type: software
+version: "0.3"
+authors:
+  - family-names: Lanqing
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Strip functionals and the binary square test in arithmetic tensor geometry"
+  authors:
+    - family-names: Lanqing
+  year: 2026
+  version: "0.3"
+  notes: "AT14, discussion draft 0.3, 23 December 2026. Chinese edition by 岚清 (Lanqing)."
+  license: CC-BY-4.0

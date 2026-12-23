@@ -1,5 +1,7 @@
 # Strip functionals and the binary square test in arithmetic tensor geometry
 
+**Lanqing** (岚清) · Independent Researcher · [Citation](CITATION.cff)
+
 [中文说明](README.zh-CN.md) · [English paper](paper/AT14.pdf) · [中文论文](paper/AT14-zh.pdf) · [Reproduce the checks](docs/REPRODUCE.md) · [Paper ↔ Lean](docs/FORMALIZATION.md) · [Human–AI collaboration](docs/CONTRIBUTIONS.md)
 
 **AT14 · Discussion draft 0.3 · 23 December 2026.** This repository contains the paper in two languages, its LaTeX sources and a Lean 4 formalization. Independent verification of this draft is pending. ChatGPT and Codex carried out the main mathematical derivations. See the [contribution statement](docs/CONTRIBUTIONS.md).
@@ -53,4 +55,4 @@ For a mathematical correction, please identify the draft, proposition and disput
 
 ## Licensing
 
-The paper, figures and documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean, PowerShell and Python code use the [MIT license](LICENSES/MIT.txt). Each grant covers only rights the licensor can grant. The byline is blank. Use the title and version for attribution. See the [scope and attribution guide](LICENSE.md) for third-party material and examples.
+The paper, figures and documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean, PowerShell and Python code use the [MIT license](LICENSES/MIT.txt). Each grant covers only rights the licensor can grant. Please credit Lanqing, the title and the version when reusing the paper or figures. See the [scope and attribution guide](LICENSE.md) for third-party material and examples.

@@ -9,15 +9,15 @@ Each part of this repository has the license listed below, to the extent that th
 | Materials / 材料 | Scope / 文件范围 | License / 适用许可 |
 | --- | --- | --- |
 | Manuscripts and figures / 论文、排版源码与插图 | `paper/*.tex`, `paper/*.pdf` including `strip.pdf` and `stack.pdf` | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) |
-| Explanatory text / 说明文字 | `README.md`, `README.zh-CN.md`, `docs/*.md`, original explanatory text in this guide / 本说明的原创文字 | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) |
+| Explanatory text / 说明文字 | `README.md`, `README.zh-CN.md`, `docs/*.md`, `CITATION.cff`, original explanatory text in this guide / 本说明的原创文字 | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) |
 | Proofs, audits and scripts / 形式化证明、审计与脚本 | `lean/*.lean`, `lean/*.ps1`, `Verify-AT14.ps1`, `paper/*.py`, project code excerpts in the documentation / 文档中的本项目代码片段 | [MIT](LICENSES/MIT.txt) |
 | Project configuration / 项目配置 | `lean/lean-toolchain`, `.gitattributes`, `.gitignore` | [MIT](LICENSES/MIT.txt) |
 
 ## Using the material
 
-**Text and figures.** The byline is blank. Please identify the work by title and version. Retain the supplied notices, link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and, where reasonably practicable, the source. Indicate modifications and retain prior modification notices. For the unchanged paper a suggested credit is
+**Text and figures.** Please credit **Lanqing** (岚清), the title and the version. Lanqing is a single research name. Retain the supplied notices, link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and, where reasonably practicable, the source. Indicate modifications and retain prior modification notices. For the unchanged paper a suggested credit is
 
-> *Strip functionals and the binary square test in arithmetic tensor geometry*. AT14, discussion draft 0.3, 23 December 2026. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> Lanqing. *Strip functionals and the binary square test in arithmetic tensor geometry*. AT14, discussion draft 0.3, 23 December 2026. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Code.** Include the copyright and permission notices from the [MIT license](LICENSES/MIT.txt) in copies or substantial portions of the software. A scholarly citation is welcome and does not replace those notices.
 
@@ -25,9 +25,9 @@ Each part of this repository has the license listed below, to the extent that th
 
 ## 如何使用
 
-**文字和图示。** 本版作者栏留空。建议以题名和版本标注来源。保留已有声明，附上 [CC BY 4.0 链接](https://creativecommons.org/licenses/by/4.0/)，合理可行时附原始材料链接。改编时注明所作修改并保留既有修改说明。原样转载论文时可写为
+**文字和图示。** 请注明作者**岚清（Lanqing）**、题名和版本。英文署名 Lanqing 为完整笔名。保留已有声明，附上 [CC BY 4.0 链接](https://creativecommons.org/licenses/by/4.0/)，合理可行时附原始材料链接。改编时注明所作修改并保留既有修改说明。原样转载论文时可写为
 
-> 《算术张量几何中的长条泛函与二元方形检验》，AT14 讨论稿 0.3，2026 年 12 月 23 日。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+> 岚清（Lanqing），《算术张量几何中的长条泛函与二元方形检验》，AT14 讨论稿 0.3，2026 年 12 月 23 日。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
 **代码。** 分发软件副本或实质性部分时，请包含 [MIT 许可](LICENSES/MIT.txt)中的版权与许可声明。学术引用不能替代这些声明。
 
