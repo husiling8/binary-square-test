@@ -1,16 +1,22 @@
-[AT14](../README.md) · [中文首页](../README.zh-CN.md) · [Statements and assumptions / 声明和假设](FORMALIZATION.md)
+[Overview](../README.md) · [中文首页](../README.zh-CN.md) · [Statements and assumptions / 声明和假设](FORMALIZATION.md)
 
-# Reproduce AT14 · 复现 AT14
+# Reproducing the Formal Verification · 复现形式化证明
 
 **Two separate tasks.** Lean checks the formal statements. TeX produces the papers. You can do either without the other. The tested environment is Windows x64 with PowerShell 7. All commands below start in the repository root unless otherwise indicated.
 
 **两项任务可以分开进行。** Lean 核查形式化声明，TeX 编译论文。本文的本机测试环境是 Windows x64 和 PowerShell 7。除特别说明外，命令均从仓库根目录运行。
 
+[Author-side run and audit / 本机重建与核验记录](VERIFICATION.md)
+
+Already have the pinned toolchain and cache? Go to [the launcher](../verify.ps1) and follow §3. Start with §1 for an independent installation. Preserve line endings when extracting or cloning.
+
+若已有匹配的工具链和缓存，可直接使用第 3 节的[启动脚本](../verify.ps1)。独立安装请从第 1 节开始，并保留原始换行符。
+
 ## 1. Prerequisites · 准备环境
 
-Install [PowerShell 7](https://github.com/PowerShell/PowerShell/releases), [Git](https://git-scm.com/downloads) and [elan](https://github.com/leanprover/elan/releases). Use a short, writable working directory. Read [the launcher](../Verify-AT14.ps1) and [the verifier](../lean/VerifyAll.ps1) before running them. The download steps require a network connection. The repository contains no compiled AT14 modules or third-party libraries.
+Install [PowerShell 7](https://github.com/PowerShell/PowerShell/releases), [Git](https://git-scm.com/downloads) and [elan](https://github.com/leanprover/elan/releases). Use a short, writable working directory. Read [the launcher](../verify.ps1) and [the verifier](../lean/VerifyAll.ps1) before running them. The download steps require a network connection. The repository contains no compiled project modules or third-party libraries.
 
-请安装上述三项工具，在较短的可写路径下操作。运行前可先检查启动脚本和核验脚本。获取工具链和依赖需要联网。仓库不含 AT14 编译产物或第三方库。若终端找不到 `pwsh`，请直接从开始菜单打开 PowerShell 7，确认版本号后按以下命令操作。
+请安装上述三项工具，在较短的可写路径下操作。运行前可先检查启动脚本和核验脚本。获取工具链和依赖需要联网。仓库不含项目编译产物或第三方库。若终端找不到 `pwsh`，请直接从开始菜单打开 PowerShell 7，确认版本号后按以下命令操作。
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -46,9 +52,9 @@ git clone -c core.autocrlf=false --depth 1 --branch v4.24.0 https://github.com/l
 if ($LASTEXITCODE -ne 0) { throw 'Mathlib clone failed' }
 ```
 
-Check the revision and working tree, then populate the cache for the 15 direct imports and their dependencies. Use the Mathlib directory for Lake commands. The AT14 build calls Lean directly. Do not run `lake update`.
+Check the revision and working tree, then populate the cache for the 15 direct imports and their dependencies. Use the Mathlib directory for Lake commands. The project build calls Lean directly. Do not run `lake update`.
 
-核对检出版本与工作树，再获取 15 个直接导入及其传递依赖的缓存。Lake 命令在 Mathlib 目录内执行。AT14 自身直接调用 Lean。请勿用 `lake update` 改写依赖版本。
+核对检出版本与工作树，再获取 15 个直接导入及其传递依赖的缓存。Lake 命令在 Mathlib 目录内执行。本项目直接调用 Lean。请勿用 `lake update` 改写依赖版本。
 
 ```powershell
 $ml = (Resolve-Path -LiteralPath $ml).Path
@@ -81,8 +87,8 @@ The launcher checks the pins, manifest and presence of all 15 direct imports bef
 启动脚本先核对工具链版本文件、依赖清单和 15 项直接导入，再进入九个阶段。第一行只做预检，可以省略。若重开终端，请重新设置 `$ml`，使用默认目录也可省略 `-MathlibRoot $ml`。
 
 ```powershell
-& ./Verify-AT14.ps1 -MathlibRoot $ml -CheckOnly
-& ./Verify-AT14.ps1 -MathlibRoot $ml
+& ./verify.ps1 -MathlibRoot $ml -CheckOnly
+& ./verify.ps1 -MathlibRoot $ml
 ```
 
 The full run calls `lean/VerifyAll.ps1`, creates a fresh `lean/.lake/audit-*` directory and overwrites nine local stage logs. Allow the entire process to finish in one terminal. Success requires the final summary.
@@ -106,6 +112,10 @@ The scripts compile with warnings treated as errors. For the 489 named results t
 | `-CheckOnly` or `-ReviewOnly` | The launcher checks direct dependencies with the former. The inner verifier rereads existing logs and source hashes with the latter. Neither compiles Lean. / 前者只预检直接依赖，后者只复查已有日志及源码摘要，均不编译。 |
 | A stage reports `PASS` or mentions a provisional hypothesis | Continue to the final summary and inspect the final statements. / 阶段性通过或中间假设均以最终汇总和声明为准。 |
 
+After the full run, the [verification record](VERIFICATION.md) gives a short PowerShell comparison against all 489 reported axiom dependencies. The first stages intentionally prove results under extra hypotheses. In particular, the midpoint assumption in stage 7 is discharged in stage 9 by [`provedMidpoints`](../lean/Translation.lean#L33).
+
+完整重建后，可用[核验记录](VERIFICATION.md)中的 PowerShell 命令逐条比对全部 489 项公理依赖。早期阶段的附加假设有其适用范围。例如，第七阶段仍保留的中点假设在第九阶段由 [`provedMidpoints`](../lean/Translation.lean#L33) 证明。
+
 For independent review, record versions, dependency provenance, the final summary and any discrepancies. Raw logs may contain personal paths. / 独立复核时请记录版本、依赖来源、最终汇总与差异。原始日志可能含本机路径。
 
 ## 4. Optional paper build · 可选的论文编译
@@ -118,9 +128,9 @@ Run from the repository root with pdfLaTeX and XeLaTeX, including AMS classes, L
 Push-Location ./paper
 try {
     foreach ($run in 1..2) {
-        pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error AT14.tex
+        pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error binary-square-test.tex
         if ($LASTEXITCODE -ne 0) { throw 'English paper build failed' }
-        xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error AT14-zh.tex
+        xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error binary-square-test-zh.tex
         if ($LASTEXITCODE -ne 0) { throw 'Chinese paper build failed' }
     }
 } finally { Pop-Location }

@@ -6,7 +6,7 @@
 \setCJKsansfont{SimHei}
 \setCJKmonofont{SimSun}
 \usepackage[a4paper,textwidth=155mm,textheight=241mm,centering,headsep=7mm]{geometry}
-\usepackage[unicode,hidelinks,pdfauthor={岚清（Lanqing）},pdftitle={算术张量几何中的长条泛函与二元方形检验}]{hyperref}
+\usepackage[unicode,hidelinks,pdfauthor={岚清（Lanqing）},pdftitle={算术张量几何中的二元方形检验}]{hyperref}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{lemma}[theorem]{引理}
 \newtheorem{proposition}[theorem]{命题}
@@ -27,7 +27,7 @@
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\sq}{y_{\mathrm{sq}}}
 \newcommand{\nilfile}[2]{\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/8088f176cf51e87737ba83486e5e673a29f5b7a1/research/v88/#1.md}{#2}}
-\title{算术张量几何中的长条泛函与二元方形检验}
+\title{算术张量几何中的二元方形检验}
 \author{岚清（Lanqing）}
 \date{}
 \keywords{算术张量几何，张量限制，谱点，部分转置}
@@ -40,8 +40,8 @@
 \def\@setauthors{%
   \centering\vspace{6pt}%
   {\large\authors\enspace{\small 独立研究者}\par}%
-  \vspace{4pt}{\small 讨论稿 0.3　·　2026 年 12 月 23 日\par
-  \vspace{2pt}主要数学推导由 ChatGPT 和 Codex 完成，研究分工见末页。\par}}
+  \vspace{4pt}{\small 预印本 v1　·　2026 年 12 月 24 日\par
+  \vspace{2pt}主要数学推导由 ChatGPT 和 Codex 完成。Lean 4 核验范围及研究分工见末页。\par}}
 \makeatother
 \begin{document}
 \begin{abstract}
@@ -50,7 +50,7 @@
 令同一可逆算子沿水平方向逐列作用，由此定义长条泛函。它对限制算子与商算子满足超可加性，对有序叠放满足次乘性。当横向空间为二维时，用交替形式对相邻因子作缩并，可由这两个不等式导出离散凹性。若指定行的取值低于上界，离散斜率必在该处下降。将行序列向两端延长，再与两侧的平均斜率比较，即可排除这种情形。
 \end{abstract}
 \maketitle
-\markboth{算术张量几何中的长条泛函与二元方形检验}{算术张量几何中的长条泛函与二元方形检验}
+\markboth{算术张量几何中的二元方形检验}{算术张量几何中的二元方形检验}
 
 \section{方形检验}
 在张量分量 $U_{ii'jj'}$ 中，$i,i',j,j'$ 分别占据四个指标位（leg）。按左、右、下、上的次序，四个指标位在平面上的放置为
@@ -396,15 +396,15 @@ Eto 在文献 \cite[问题 7.13]{Eto} 中提出，若将 $X_Q$ 的各个分量�
 同余条件保证双向轨道存在。横向拼接和竖向叠放分别用到相应方向的平移不变性。对一般的 preflat，这两步仍需论证。横向空间的二维性在计算缩并映射的核时起关键作用。若 $\dim H=d$，则反对称张量子空间的维数为 $d(d-1)/2$。当 $d=2$ 时，任一非零的标量值交替形式在该子空间上的限制都是单射。当 $d>2$ 时，该限制必有非零的核。因此，更大字母表上的方形检验仍超出本文论证的范围。
 \end{remark}
 
-\par\bigskip{\centering\bfseries 研究过程与核验范围\par}\smallskip
+\par\bigskip{\centering\bfseries 形式化证明与研究分工\par}\smallskip
+
+\emph{Lean 4 核验。}定理~\ref{thm:main} 的坐标形式见 \texttt{AT14.squareTest}，四类泛函的推论见 \texttt{AT14.etoBinary}。命题~\ref{prop:sub} 在 Lean 中用有限二项式估计证明，正文则用熵极限。原文定义与坐标条件的对应仍需人工核对。本版尚待独立复核。
 
 \emph{研究分工。}岚清发起并组织本项目，参与选题、研究路线的取舍和稿件修订，安排证明复核并在本机运行验证。长条泛函的构造、两个比较不等式及离散凹性论证的主要推导由 OpenAI 的 ChatGPT 和 Codex 完成。两者也参与了文献检索、论文撰写和 Lean 代码编写。
 
-\emph{核验范围。}二元主定理及针对四类泛函的坐标推论已通过本机 Lean 核验。命题~\ref{prop:sub} 的形式化证明采用有限二项式估计，正文采用熵极限。原文定义与坐标条件的对应仍需人工核对。第三方复核材料以工作稿 0.1 为准，本稿尚未完成独立验收。
+\emph{文献版本。}本文沿用文献 \cite{Eto} 第二版的编号。第四版第 45--46 页列出问题 7.13 及注 7.14 的例子。本文只处理二元情形。
 
-\emph{版本说明。}本文沿用文献 \cite{Eto} 第二版的编号。该文第三版第 38 页仍将方形检验列为问题 7.13。本文只处理二元情形。
-
-{\small\noindent\emph{许可。}本文和图示中有权许可的内容适用 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}。转载或改编时请注明作者岚清（Lanqing）、题名、AT14 讨论稿 0.3、许可链接及所作修改。第三方材料和嵌入字体保留原有许可。\par}
+{\small\noindent\emph{许可。}本文和图示中有权许可的内容适用 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}。转载或改编时请注明作者岚清（Lanqing）、题名、预印本 v1、许可链接及所作修改。第三方材料和嵌入字体保留原有许可。\par}
 
 \begin{thebibliography}{99}
 \bibitem{Banica}
@@ -418,7 +418,7 @@ A.~Chirvasitu, \emph{Grothendieck rings of universal quantum groups},
 \bibitem{Eto}
 T.~Eto, \emph{The integers we thought we knew: Arithmetic tensor geometry
 through the proofs of Alp\"oge and OpenAI},
-\href{https://hexagonmath.org/2612.04265v2}{Hexagon 2612.04265v2} (2026). 另见 \href{https://hexagonmath.org/pdf/2612.04265v3\#page=38}{第三版，第 38 页}。
+\href{https://hexagonmath.org/2612.04265v2}{Hexagon 2612.04265v2} (2026). 另见 \href{https://hexagonmath.org/pdf/2612.04265v4\#page=45}{第四版，第 45--46 页}。
 
 \bibitem{Nilsson}
 W.~Nilsson, \emph{Which arithmetic tensor prices and local laws can

@@ -1,16 +1,34 @@
-# 算术张量几何中的长条泛函与二元方形检验
+# 算术张量几何中的二元方形检验
 
-**岚清（Lanqing）** · 独立研究者 · [引用信息](CITATION.cff)
+**岚清（Lanqing）** · 独立研究者 · 预印本 v1 · 2026 年 12 月 24 日
 
-[English](README.md) · [中文论文](paper/AT14-zh.pdf) · [英文论文](paper/AT14.pdf) · [复现说明](docs/REPRODUCE.md) · [论文与 Lean 对照](docs/FORMALIZATION.md) · [人机协作声明](docs/CONTRIBUTIONS.md)
+[中文论文](paper/binary-square-test-zh.pdf) · [英文论文](paper/binary-square-test.pdf) · [English](README.md) · [引用信息](CITATION.cff)
 
-**AT14 · 讨论稿 0.3 · 2026 年 12 月 23 日**　仓库包括中英文论文、LaTeX 源文件与 Lean 4 形式化证明。本版尚未完成第三方独立验收。主要数学推导由 ChatGPT 和 Codex 完成，详见[人机协作声明](docs/CONTRIBUTIONS.md)。
+**定理 1.1 肯定地回答了 [Eto 问题 7.13](https://hexagonmath.org/pdf/2612.04265v4#page=45) 的二元情形。** 沿正方形的两条对角线各放置一个二元恒等张量。给所得张量的 16 个分量分别加上任意偶数，每个 flat 对它的取值都保持不变。原来为零的分量也可以改变。
 
-## 只保留奇偶性，取值还会相同吗？
+## Lean 4 形式化核验
 
-沿正方形的两条对角线各放置一个二元恒等张量，取二者的张量积。现在允许给全部 16 个分量分别加上任意偶数，原来为零的分量也可以改变。每个 flat 的取值还会保持不变吗？
+**本机重建通过** · Lean 4.24.0 · 重建 82 个模块 · 核查 489 条具名结果的公理依赖
 
-**在二元情形下，答案是肯定的。** 这回答了 [Eto 问题 7.13](https://hexagonmath.org/pdf/2612.04265v3#page=38) 的二元情形。设 $Q$ 为任意二元素集，按左、右、下、上的次序取
+[逐项对照论文和 Lean](docs/FORMALIZATION.md) · [复现步骤](docs/REPRODUCE.md) · [核验记录](docs/VERIFICATION.md)
+
+| 数学结论 | Lean 声明 |
+| --- | --- |
+| 定理 1.1，平移不变的有理 preflat | [`AT14.squareTest`](lean/SquareTest.lean#L42) |
+| Eto 问题中四类泛函的坐标推论 | [`AT14.etoBinary`](lean/Translation.lean#L41) · [按位置给出的条件](lean/Translation.lean#L48) |
+| [Eto 注 7.14](https://hexagonmath.org/pdf/2612.04265v4#page=46) 中 $W_2$ 的取值 | [`AT14.examplePrice`](lean/PaperExample.lean#L18) |
+
+按[复现说明](docs/REPRODUCE.md)备好固定版本的依赖后，在仓库根目录用 PowerShell 7 运行
+
+```powershell
+& ./verify.ps1
+```
+
+本机重建使用已有的 Mathlib 缓存。预印本仍待独立复核，尤其要核对外部定义与坐标假设的对应。ChatGPT 和 Codex 完成了主要数学推导，详见[研究分工与核验范围](docs/CONTRIBUTIONS.md)。
+
+## 定理陈述
+
+设 $Q$ 为任意二元素集。按左、右、下、上的次序取
 
 $$
 y_{\mathrm{sq}}=((-1,0),(1,0),(0,-1),(0,1)),\qquad
@@ -37,22 +55,14 @@ $$
 
 辅助序列可以随区间改变，中心行的 $w(R)$ 始终固定。让区间两端分别延伸，即得等式。
 
-- **阅读证明**可先看[第 2 页](paper/AT14-zh.pdf#page=2)，再看[第 8–9 页](paper/AT14-zh.pdf#page=8)的命题 6.3 和定理收尾。第 1 节还比较了 Nilsson 的相关下界。
-- **核查命题**可直接查看 [`squareTest`](lean/SquareTest.lean#L42)、[`etoBinary`](lean/Translation.lean#L41) 和 [`siteBinary`](lean/Translation.lean#L48)。[逐项对照表](docs/FORMALIZATION.md) 列出了仍需人工判断的数学对应。
-- **重建证明**请先按[复现说明](docs/REPRODUCE.md)准备固定版本的依赖。依赖位于默认位置时，在仓库根目录打开 PowerShell 7，运行下列命令。
+参见[证明概览](paper/binary-square-test-zh.pdf#page=2)和[命题 6.3](paper/binary-square-test-zh.pdf#page=8)。第 1 节比较了本文方法与 Nilsson 的相关下界。
 
-```powershell
-& ./Verify-AT14.ps1
-```
+## 引用与反馈
 
-完整流程从源码重建 82 个项目模块，审计 489 条具名结果。形式化证明覆盖二元主等式和四类泛函的坐标推论。原文定义如何对应到这些坐标条件，仍需读者核对。
+岚清（Lanqing），《算术张量几何中的二元方形检验》，预印本 v1，2026 年。
 
-## 材料与交流
+以[英文稿](paper/binary-square-test.tex)为准，[中文稿](paper/binary-square-test-zh.tex)沿用相同的命题编号。指出数学问题时，请注明版本、命题和有疑问的步骤。报告复现问题时，请附上工具版本和首条报错，并隐去个人路径。
 
-以[英文稿](paper/AT14.tex)为准，[中文稿](paper/AT14-zh.tex)的定理编号与其一致。两者共用 [`paper/`](paper/) 中的两幅矢量图。岚清与 ChatGPT、Codex 在证明推导、写作和形式化工作中的分工见[人机协作与版本说明](docs/CONTRIBUTIONS.md)。
+## 许可
 
-讨论数学问题时，请注明版本、命题编号和具体的推理步骤。反馈复现问题时，请附操作系统、Lean 版本、出错模块及首条错误信息，并删去个人路径。
-
-## 使用许可
-
-论文、图示和说明文档采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。Lean、PowerShell 和 Python 代码采用 [MIT](LICENSES/MIT.txt)。两项许可仅覆盖本项目有权许可的部分。引用论文或图示时，请注明岚清（Lanqing）、题名和版本。第三方材料、授权范围和引用示例见[许可说明](LICENSE.md)。
+论文、图示和说明文字采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)，Lean、PowerShell 和 Python 代码采用 [MIT](LICENSES/MIT.txt)。授权限于许可人有权授予的权利。第三方材料、署名及使用范围见[许可说明](LICENSE.md)。

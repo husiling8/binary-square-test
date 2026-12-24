@@ -3,7 +3,7 @@
 \usepackage{lmodern,amssymb,graphicx}
 \usepackage[a4paper,textwidth=150mm,textheight=237mm,centering,headsep=7mm]{geometry}
 \usepackage{microtype}
-\usepackage[hidelinks,pdfauthor={Lanqing},pdftitle={Strip functionals and the binary square test in arithmetic tensor geometry}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Lanqing},pdftitle={The Binary Square Test in Arithmetic Tensor Geometry}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -18,10 +18,10 @@
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\sq}{y_{\mathrm{sq}}}
 \newcommand{\nilfile}[2]{\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/8088f176cf51e87737ba83486e5e673a29f5b7a1/research/v88/#1.md}{#2}}
-\newcommand{\paperdate}{23 December 2026}
-\title[Strip functionals and the binary square test]{Strip functionals and the binary square test\\ in arithmetic tensor geometry}
+\newcommand{\paperdate}{24 December 2026}
+\title[The Binary Square Test in Arithmetic Tensor Geometry]{The Binary Square Test\\ in Arithmetic Tensor Geometry}
 \author{Lanqing}
-\date{Discussion draft 0.3, \paperdate}
+\date{Preprint v1, \paperdate}
 \keywords{Arithmetic tensor geometry, tensor restriction, spectral points, partial transpose}
 \setlength{\emergencystretch}{1em}
 \makeatletter
@@ -29,7 +29,7 @@
 \def\@setauthors{%
   \centering\vspace{7pt}%
   {\large\authors\enspace{\normalfont\small\itshape Independent Researcher}\par}%
-  \vspace{5pt}{\small ChatGPT and Codex carried out the main mathematical derivations. See page~9.\par}}
+  \vspace{5pt}{\small ChatGPT and Codex carried out the main mathematical derivations.\\ For the Lean~4 verification and author contributions, see the final page.\par}}
 \makeatother
 \linespread{1.032}
 \raggedbottom
@@ -52,7 +52,7 @@ slope. Extending the row sequence in both directions forces this
 deficit to vanish.
 \end{abstract}
 \maketitle
-\markboth{STRIP FUNCTIONALS AND THE BINARY SQUARE TEST}{STRIP FUNCTIONALS AND THE BINARY SQUARE TEST}
+\markboth{THE BINARY SQUARE TEST IN ARITHMETIC TENSOR GEOMETRY}{THE BINARY SQUARE TEST IN ARITHMETIC TENSOR GEOMETRY}
 
 \section{The square test}
 Place four legs, in the order left, right, bottom, top, at
@@ -638,15 +638,15 @@ but has a nontrivial kernel on it for $d>2$. Thus the argument does
 not settle the square test for larger alphabets.
 \end{remark}
 
-\par\bigskip{\centering\bfseries Research contributions and verification\par}\smallskip
+\par\bigskip{\centering\bfseries Formalization and contributions\par}\smallskip
 {\small
+\emph{Lean 4.} The coordinate form of Theorem~\ref{thm:main} is \texttt{AT14.squareTest}. The implication for the four classes is \texttt{AT14.etoBinary}. For Proposition~\ref{prop:sub}, Lean uses a finite binomial estimate where the paper uses an entropy limit. Matching the external definitions to the coordinate hypotheses requires human review. Independent review of this version is pending.
+
 \emph{Contributions.} Lanqing initiated and coordinated the project, helped select the problem and research directions, participated in revisions, arranged proof checks and ran the verification locally. OpenAI's ChatGPT and Codex carried out the main derivations of the strip functional, the two comparisons and the discrete concavity argument. They also contributed to the literature search, writing and Lean code.
 
-\emph{Scope.} Lean checked the binary theorem and the coordinate implications for the four classes locally. For Proposition~\ref{prop:sub}, Lean uses a finite binomial estimate where the paper uses an entropy limit. Matching the original definitions to the coordinate hypotheses requires human review. The third-party review materials cover draft 0.1. Independent verification of this draft is pending.
+\emph{References.} We cite \cite{Eto} by the numbering of v2. Problem 7.13 and the example in Remark 7.14 also appear on pp.~45--46 of v4. We treat only the binary case.\par}
 
-\emph{Versions.} References to \cite{Eto} use the numbering of version 2. The square test also appears as Problem 7.13 on page 38 of version 3. We treat only the binary case.\par}
-
-{\small\noindent\emph{License.} This paper and its figures are available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} to the extent of the rights held by the licensor. Please credit Lanqing, the title and AT14 discussion draft 0.3, link to the license and indicate changes. Third-party material and embedded fonts retain their own terms.\par}
+{\small\noindent\emph{License.} This paper and its figures are available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} to the extent of the rights held by the licensor. Please credit Lanqing, the title and preprint v1, link to the license and indicate changes. Third-party material and embedded fonts retain their own terms.\par}
 
 \begin{thebibliography}{99}
 \bibitem{Banica}
@@ -660,7 +660,7 @@ A.~Chirvasitu, \emph{Grothendieck rings of universal quantum groups},
 \bibitem{Eto}
 T.~Eto, \emph{The integers we thought we knew: Arithmetic tensor geometry
 through the proofs of Alp\"oge and OpenAI},
-\href{https://hexagonmath.org/2612.04265v2}{Hexagon 2612.04265v2} (2026). See also \href{https://hexagonmath.org/pdf/2612.04265v3\#page=38}{v3, p.~38}.
+\href{https://hexagonmath.org/2612.04265v2}{Hexagon 2612.04265v2} (2026). See also \href{https://hexagonmath.org/pdf/2612.04265v4\#page=45}{v4, pp.~45--46}.
 
 \bibitem{Nilsson}
 W.~Nilsson, \emph{Which arithmetic tensor prices and local laws can

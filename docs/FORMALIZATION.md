@@ -1,8 +1,10 @@
-[AT14](../README.md) · [中文首页](../README.zh-CN.md) · [Run the checks / 复现](REPRODUCE.md)
+[Overview](../README.md) · [中文首页](../README.zh-CN.md) · [Run the checks / 复现](REPRODUCE.md)
 
 # Paper ↔ Lean · 论文与形式化证明对照
 
-[English PDF](../paper/AT14.pdf) · [中文 PDF](../paper/AT14-zh.pdf) · [Final audit / 最后阶段审计](../lean/AuditJoint.lean)
+[English PDF](../paper/binary-square-test.pdf) · [中文 PDF](../paper/binary-square-test-zh.pdf) · [Final audit / 最后阶段审计](../lean/AuditJoint.lean)
+
+[Verification record / 核验记录](VERIFICATION.md)
 
 ## Read the quantifiers first · 先看量词
 
@@ -16,9 +18,13 @@ The integer can vary with all four indices. Negative entries and changes off the
 
 论文中的字母表 $Q$ 在 Lean 中写作 `α`，Lean 的 `Q` 表示泛函。除字母表基数为二和上述逐项同余外，主定理还要求坐标规则和平移不变性。每组下标可取各自的整数，允许负值，也允许改变原支撑之外的项。结论按左、右、下、上的次序计算原张量的取值。
 
+The hypotheses of [`etoBinary`](../lean/Translation.lean#L41) list four alternatives. [`siteBinary`](../lean/Translation.lean#L48) gives the same numerical conclusion under three alternative coordinate conditions and does not require homogeneity. In the example, `exampleMod` checks the congruence for $W'_2$. The letter swap `exchangeW` transfers its value to $W_2$.
+
+`etoBinary` 的假设列出四种情形。`siteBinary` 在三种坐标条件之一成立时给出相同的数值结论，无需齐次性。例子中 `exampleMod` 检查 $W'_2$ 的同余条件，`exchangeW` 给出交换字母的等式，由此得到 $W_2$ 的取值。
+
 ## Statement index · 命题索引
 
-All declarations below are in the `AT14` namespace. The numbers are those of discussion draft 0.3 in both languages. / 下表按两种语言的 0.3 讨论稿编号，声明均位于 `AT14` 命名空间。
+All declarations below are in the `AT14` namespace. The numbers are those of preprint v1 in both languages. / 下表沿用中英文预印本 v1 的命题编号。所有声明均位于 `AT14` 命名空间。
 
 | Paper / 论文 | Lean declarations / 源码 | What to inspect / 核对重点 |
 | --- | --- | --- |

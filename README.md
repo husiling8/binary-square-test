@@ -1,30 +1,48 @@
-# Strip functionals and the binary square test in arithmetic tensor geometry
+# The Binary Square Test in Arithmetic Tensor Geometry
 
-**Lanqing** (岚清) · Independent Researcher · [Citation](CITATION.cff)
+**Lanqing** (岚清) · Independent researcher · Preprint v1 · 24 December 2026
 
-[中文说明](README.zh-CN.md) · [English paper](paper/AT14.pdf) · [中文论文](paper/AT14-zh.pdf) · [Reproduce the checks](docs/REPRODUCE.md) · [Paper ↔ Lean](docs/FORMALIZATION.md) · [Human–AI collaboration](docs/CONTRIBUTIONS.md)
+[Paper (PDF)](paper/binary-square-test.pdf) · [中文论文](paper/binary-square-test-zh.pdf) · [中文说明](README.zh-CN.md) · [Cite](CITATION.cff)
 
-**AT14 · Discussion draft 0.3 · 23 December 2026.** This repository contains the paper in two languages, its LaTeX sources and a Lean 4 formalization. Independent verification of this draft is pending. ChatGPT and Codex carried out the main mathematical derivations. See the [contribution statement](docs/CONTRIBUTIONS.md).
+**Theorem 1.1 resolves the two-letter case of [Eto’s Problem 7.13](https://hexagonmath.org/pdf/2612.04265v4#page=45).** Put one binary identity wire on each diagonal of a square. Adding any even integer to each of the 16 entries, independently, preserves the value of the crossing for every flat. This includes changes to entries that were zero.
 
-## What survives an even perturbation?
+## Lean 4 verification
 
-Put an identity wire on each diagonal of a square. Each wire carries a binary index. Change any of the resulting 16 tensor entries by an arbitrary even integer, including entries that were zero. Does every flat still assign the same value?
+**Local rebuild passed** · Lean 4.24.0 · 82 modules · 489 named results audited
 
-**Yes, for the binary square.** This is the two-letter case of [Eto's Problem 7.13](https://hexagonmath.org/pdf/2612.04265v3#page=38). Let $Q$ be any two-element set. In the order left, right, bottom, top, take
+[Check the hypotheses](docs/FORMALIZATION.md) · [Reproduce the build](docs/REPRODUCE.md) · [Read the audit](docs/VERIFICATION.md)
+
+| Result | Formal statement |
+| --- | --- |
+| Theorem 1.1 for a translation-invariant rational preflat | [`AT14.squareTest`](lean/SquareTest.lean#L42) |
+| The four classes in Eto’s question, in coordinates | [`AT14.etoBinary`](lean/Translation.lean#L41) · [site hypotheses](lean/Translation.lean#L48) |
+| The value of $W_2$ in [Eto’s Remark 7.14](https://hexagonmath.org/pdf/2612.04265v4#page=46) | [`AT14.examplePrice`](lean/PaperExample.lean#L18) |
+
+With the [pinned dependencies](docs/REPRODUCE.md) in place, run the following from the repository root in PowerShell 7.
+
+```powershell
+& ./verify.ps1
+```
+
+The author-side check used cached Mathlib dependencies. Independent review is pending, including the correspondence between the external definitions and the coordinate hypotheses. ChatGPT and Codex carried out the main mathematical derivations. See [contributions and scope](docs/CONTRIBUTIONS.md).
+
+## Statement
+
+Let $Q$ have two elements. In the order left, right, bottom, top, put
 
 $$
 y_{\mathrm{sq}}=((-1,0),(1,0),(0,-1),(0,1)),\qquad
 (X_Q)_{ii'jj'}=\delta_{ii'}\delta_{jj'}.
 $$
 
-Theorem 1.1 gives the following implication for every translation-invariant rational preflat $F$ on the plane, with natural logarithms.
+For every translation-invariant rational preflat $F$ on the plane,
 
 $$
 U\in\mathbb Z^{Q^4},\quad U\equiv X_Q\pmod 2
 \quad\Longrightarrow\quad F(U;y_{\mathrm{sq}})=4\log 2.
 $$
 
-The congruence holds entry by entry. The theorem applies to all four classes in Eto's question. Larger alphabets and arbitrary preflats without translation invariance are outside the claim.
+The congruence is entrywise and the logarithm is natural. No modularity assumption is needed. The argument leaves larger alphabets and general preflats without translation invariance open.
 
 ## How the proof works
 
@@ -37,21 +55,13 @@ $$
 
 The auxiliary sequences may vary with the interval. The middle quantity $w(R)$ stays fixed. Letting both ends recede proves the equality.
 
-- **Read the argument** on [page 2](paper/AT14.pdf#page=2), then see [Proposition 6.3 and the conclusion](paper/AT14.pdf#page=8). Section 1 compares the argument with Nilsson's related bounds.
-- **Inspect the statements** in [`squareTest`](lean/SquareTest.lean#L42), [`etoBinary`](lean/Translation.lean#L41) and [`siteBinary`](lean/Translation.lean#L48). The [correspondence table](docs/FORMALIZATION.md) identifies the mathematical assumptions that require human review.
-- **Run the checks** in PowerShell 7. With the [pinned dependencies](docs/REPRODUCE.md) in the default location, run the following command from the repository root.
+See the [proof outline](paper/binary-square-test.pdf#page=2) and [Proposition 6.3](paper/binary-square-test.pdf#page=8). Section 1 compares the argument with Nilsson’s lower bound.
 
-```powershell
-& ./Verify-AT14.ps1
-```
+## Citation and feedback
 
-A full run rebuilds 82 project modules and audits 489 named results. The formalization proves the binary equality and the coordinate implications for the four classes. Translating the external definitions into those coordinates is a separate mathematical check.
+Lanqing. *The Binary Square Test in Arithmetic Tensor Geometry*. Preprint v1, 2026.
 
-## Materials and feedback
-
-The [English manuscript](paper/AT14.tex) is the reference text. The [Chinese manuscript](paper/AT14-zh.tex) uses the same theorem numbering. Both use the two vector figures in [`paper/`](paper/). See the [contribution statement and version history](docs/CONTRIBUTIONS.md) for the role of ChatGPT and Codex in the mathematical derivations, writing and Lean development.
-
-For a mathematical correction, please identify the draft, proposition and disputed implication. For a build problem, include the operating system, Lean version, failing module and first error, with personal paths removed.
+The [English source](paper/binary-square-test.tex) is the reference text. The [Chinese edition](paper/binary-square-test-zh.tex) uses the same numbering. For a correction, please identify the version, statement and disputed step. For build failures, include the first error and tool versions, with personal paths removed.
 
 ## Licensing
 
