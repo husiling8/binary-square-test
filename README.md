@@ -1,5 +1,7 @@
 # The Binary Square Test in Arithmetic Tensor Geometry
 
+[![Lean verification](https://github.com/husiling8/binary-square-test/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/husiling8/binary-square-test/actions/workflows/lean.yml)
+
 **Lanqing** (岚清) · Independent researcher · Preprint v1 · 24 December 2026
 
 [Paper (PDF)](paper/binary-square-test.pdf) · [中文论文](paper/binary-square-test-zh.pdf) · [中文说明](README.zh-CN.md) · [Cite](CITATION.cff)
@@ -7,6 +9,8 @@
 **Theorem 1.1 resolves the two-letter case of [Eto’s Problem 7.13](https://hexagonmath.org/pdf/2612.04265v4#page=45).** Put one binary identity wire on each diagonal of a square. Adding any even integer to each of the 16 entries, independently, preserves the value of the crossing for every flat. This includes changes to entries that were zero.
 
 ## Lean 4 verification
+
+The badge links to GitHub Actions. Open a run to inspect the checked commit and its logs.
 
 **Local rebuild passed** · Lean 4.24.0 · 82 modules · 489 named results audited
 

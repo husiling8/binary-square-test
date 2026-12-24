@@ -1,0 +1,97 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/**'
+      - 'verify.ps1'
+      - 'docs/lean-axioms.txt'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Rebuild Lean and compare axioms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MATHLIB_REV: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd "$GITHUB_WORKSPACE/lean"
+          test "$(tr -d '\r\n' < lean-toolchain)" = 'leanprover/lean4:v4.24.0'
+          elan toolchain install leanprover/lean4:v4.24.0
+          lean --version
+          lake --version
+
+      - name: Check Mathlib revision and fetch the 15 direct imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t imports < <(sed -nE 's/^import (Mathlib\.[A-Za-z0-9_.]+)\r?$/\1/p' lean/*.lean | LC_ALL=C sort -u)
+          test "${#imports[@]}" -eq 15
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          test "$(git rev-parse HEAD)" = "$MATHLIB_REV"
+          echo "$MATHLIB_REV"
+          echo 'd1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8  lake-manifest.json' | sha256sum -c -
+          lake exe cache get "${imports[@]}"
+          git diff --exit-code HEAD --
+
+      - name: Compile 82 modules and run all nine audits
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./verify.ps1 -MathlibRoot (Join-Path $env:RUNNER_TEMP 'mathlib')
+
+      - name: Compare all 489 reports with the versioned reference
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stages = 'Core','Analysis','Stack','Type','Preflat','Extensions','Sites','Motion','Joint'
+          $actual = @(foreach ($stage in $stages) {
+              Get-Content -LiteralPath "./lean/${stage}Checks.log" -Encoding utf8 -ErrorAction Stop |
+                  Where-Object { $_.StartsWith("'AT14.") }
+          })
+          $expected = @(Get-Content ./docs/lean-axioms.txt -Encoding utf8 -ErrorAction Stop)
+          if ($actual.Count -ne 489 -or $expected.Count -ne 489) { throw 'Check the audit count' }
+          for ($i = 0; $i -lt 489; $i++) {
+              if ($actual[$i] -cne $expected[$i]) { throw "Different audit record at line $($i + 1)" }
+          }
+          $main = @($actual | Where-Object { $_ -cmatch "^'AT14\.(squareTest|etoBinary|siteBinary)' " })
+          if ($main.Count -ne 3) { throw 'Missing main theorem reports' }
+          'All 489 axiom reports match.'
+          $main
+          @(
+              '## Lean verification passed'
+              "Commit $env:GITHUB_SHA"
+              "Mathlib $env:MATHLIB_REV"
+              'Lean 4.24.0 · 82 modules · 9 stages · 489 matching axiom reports'
+              ''
+              ($main | ForEach-Object { '    ' + $_ })
+              ''
+              'This checks the formal statements. The correspondence with the paper requires separate review.'
+          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append

@@ -11,7 +11,7 @@ Each part of this repository has the license listed below, to the extent that th
 | Manuscripts and figures / 论文、排版源码与插图 | `paper/*.tex`, `paper/*.pdf` including `strip.pdf` and `stack.pdf` | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) |
 | Explanatory text / 说明文字 | `README.md`, `README.zh-CN.md`, `docs/*.md`, `CITATION.cff`, original explanatory text in this guide / 本说明的原创文字 | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) |
 | Proofs, audits and scripts / 形式化证明、审计与脚本 | `lean/*.lean`, `lean/*.ps1`, `verify.ps1`, `paper/*.py`, project code excerpts in the documentation / 文档中的本项目代码片段 | [MIT](LICENSES/MIT.txt) |
-| Project configuration / 项目配置 | `lean/lean-toolchain`, `.gitattributes`, `.gitignore` | [MIT](LICENSES/MIT.txt) |
+| Project configuration / 项目配置 | `lean/lean-toolchain`, `.gitattributes`, `.gitignore`, `.github/workflows/lean.yml` | [MIT](LICENSES/MIT.txt) |
 
 The file [`docs/lean-axioms.txt`](docs/lean-axioms.txt) reports Lean’s output. The listed declarations remain covered by the code license. / [公理依赖清单](docs/lean-axioms.txt)摘录 Lean 的输出，相关声明的源码沿用代码许可。
 

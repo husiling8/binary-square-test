@@ -12,6 +12,18 @@ Already have the pinned toolchain and cache? Go to [the launcher](../verify.ps1)
 
 若已有匹配的工具链和缓存，可直接使用第 3 节的[启动脚本](../verify.ps1)。独立安装请从第 1 节开始，并保留原始换行符。
 
+## GitHub Actions · 自动核验
+
+[Workflow runs](https://github.com/husiling8/binary-square-test/actions/workflows/lean.yml) · [Workflow source](../.github/workflows/lean.yml)
+
+The workflow runs on pushes to `main` that change `lean/`, `verify.ps1`, the reference axiom reports or the workflow itself. To check another revision, use **Actions → Lean verification → Run workflow** and select a branch or tag. Check the run’s commit SHA before attributing a result to a version.
+
+A fresh Ubuntu runner installs Lean 4.24.0, checks out the pinned Mathlib commit and downloads precompiled dependencies for the 15 direct imports. It runs the same nine-stage verifier and requires all 489 axiom reports to match the [reference](lean-axioms.txt). The [author-side record](VERIFICATION.md) describes a separate Windows run. The workflow checks the formal statements. It neither compiles the PDFs nor establishes that the external definitions match the Lean hypotheses.
+
+推送到 `main` 的变更涉及 `lean/`、`verify.ps1`、公理清单或工作流文件时，GitHub 自动核验。也可在 **Actions → Lean verification → Run workflow** 选择分支或标签手动运行。请核对运行对应的实际提交。只修改论文或说明文件不会触发重建。
+
+每次核验使用新的 Ubuntu 环境，安装固定版本的 Lean，核对 Mathlib 检出提交及清单，获取 15 个直接导入所需的预编译依赖。工作流执行九阶段核验，逐条比对 489 条公理报告。此记录与作者在 Windows 上的本机重建分开。工作流不编译 PDF，外部数学定义与 Lean 假设的对应仍需人工复核。
+
 ## 1. Prerequisites · 准备环境
 
 Install [PowerShell 7](https://github.com/PowerShell/PowerShell/releases), [Git](https://git-scm.com/downloads) and [elan](https://github.com/leanprover/elan/releases). Use a short, writable working directory. Read [the launcher](../verify.ps1) and [the verifier](../lean/VerifyAll.ps1) before running them. The download steps require a network connection. The repository contains no compiled project modules or third-party libraries.

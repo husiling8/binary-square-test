@@ -1,5 +1,7 @@
 # 算术张量几何中的二元方形检验
 
+[![Lean verification](https://github.com/husiling8/binary-square-test/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/husiling8/binary-square-test/actions/workflows/lean.yml)
+
 **岚清（Lanqing）** · 独立研究者 · 预印本 v1 · 2026 年 12 月 24 日
 
 [中文论文](paper/binary-square-test-zh.pdf) · [英文论文](paper/binary-square-test.pdf) · [English](README.md) · [引用信息](CITATION.cff)
@@ -7,6 +9,8 @@
 **定理 1.1 肯定地回答了 [Eto 问题 7.13](https://hexagonmath.org/pdf/2612.04265v4#page=45) 的二元情形。** 沿正方形的两条对角线各放置一个二元恒等张量。给所得张量的 16 个分量分别加上任意偶数，每个 flat 对它的取值都保持不变。原来为零的分量也可以改变。
 
 ## Lean 4 形式化核验
+
+上方徽章显示 GitHub Actions 在主分支上的最近一次核验状态。点击徽章可查看具体提交和日志。
 
 **本机重建通过** · Lean 4.24.0 · 重建 82 个模块 · 核查 489 条具名结果的公理依赖
 
